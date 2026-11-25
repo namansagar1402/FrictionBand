@@ -66,11 +66,11 @@
 
 .brand:hover .brand-mark { transform: scale(1.06); }
 /* The mark keeps a dark tile in both themes (as the favicon does), so its bars use the dark-surface hues. */
-.brand-mark-tile { fill: #1b1f24; }
-.brand-mark-taxed { fill: #c77420; }
-.brand-mark-untaxed { fill: #6c84e8; }
-.brand-mark-dot { fill: #faf8f3; }
-:root[data-theme="dark"] .brand-mark-tile { fill: #2a3039; }
+.brand-mark-tile { fill: #292524; }
+.brand-mark-taxed { fill: #d4af5a; }
+.brand-mark-untaxed { fill: #c2bbb3; }
+.brand-mark-dot { fill: #f5f3ee; }
+:root[data-theme="dark"] .brand-mark-tile { fill: #2f2b28; }
 
 .brand-text {
   display: grid;

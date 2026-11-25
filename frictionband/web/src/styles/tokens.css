@@ -3,41 +3,41 @@
 :root {
   color-scheme: light;
 
-  /* Surfaces and ink: warm paper, not white. */
-  --surface: #faf8f3;
-  --surface-raised: #fffefb;
-  --surface-sunk: #f2eee5;
-  --surface-band: #f5f1e8;
-  --header-bg: rgb(250 248 243 / 0.9);
-  --ink: #1b1f24;
-  --ink-2: #434951;
-  --ink-3: #5f646c;
-  --rule: #e5e0d5;
-  --rule-strong: #cdc6b7;
-  --control-border: #8f8a7e;
-  --grid: #ece7dc;
+  /* Surfaces and ink: warm stone paper, not white. */
+  --surface: #f5f3ee;
+  --surface-raised: #fcfbf8;
+  --surface-sunk: #ece8e0;
+  --surface-band: #efece5;
+  --header-bg: rgb(245 243 238 / 0.9);
+  --ink: #292524;
+  --ink-2: #44403c;
+  --ink-3: #5f5a54;
+  --rule: #e2ddd3;
+  --rule-strong: #c9c2b6;
+  --control-border: #8c857b;
+  --grid: #e9e5dc;
 
-  /* The two role colours. Ochre: the taxed / before-change side. Indigo: the untaxed / after-change side. */
-  --ochre: #b45309;
-  --indigo: #3b5bdb;
-  --ochre-text: #9a4707;
-  --indigo-text: #3451c6;
-  --ochre-wash: rgb(180 83 9 / 0.09);
-  --indigo-wash: rgb(59 91 219 / 0.08);
+  /* The two role colours. Antique gold (--ochre): the taxed / before-change side. Stone grey (--indigo): the untaxed / after-change side. The variable names predate the palette. */
+  --ochre: #8a6a1f;
+  --indigo: #57534e;
+  --ochre-text: #6f5417;
+  --indigo-text: #44403c;
+  --ochre-wash: rgb(138 106 31 / 0.11);
+  --indigo-wash: rgb(87 83 78 / 0.09);
 
   /* Marks that belong to neither side. */
-  --neutral-mark: #7b7f86;
-  --band: rgb(27 31 36 / 0.09);
-  --mark-row: rgb(27 31 36 / 0.055);
-  --zebra: rgb(27 31 36 / 0.022);
-  --row-hover: rgb(27 31 36 / 0.045);
-  --focus: #3451c6;
-  --focus-ring: 0 0 0 3px rgb(52 81 198 / 0.22);
+  --neutral-mark: #a8a29e;
+  --band: rgb(41 37 36 / 0.09);
+  --mark-row: rgb(41 37 36 / 0.055);
+  --zebra: rgb(41 37 36 / 0.022);
+  --row-hover: rgb(41 37 36 / 0.045);
+  --focus: #6f5417;
+  --focus-ring: 0 0 0 3px rgb(138 106 31 / 0.3);
 
   /* Cards: a very soft shadow on paper; in the dark theme the border does the work instead. */
-  --card-border: #e5e0d5;
-  --shadow-card: 0 1px 2px rgb(27 31 36 / 0.04), 0 14px 30px -22px rgb(27 31 36 / 0.22);
-  --shadow-lift: 0 2px 4px rgb(27 31 36 / 0.05), 0 20px 36px -20px rgb(27 31 36 / 0.3);
+  --card-border: #e2ddd3;
+  --shadow-card: 0 1px 2px rgb(41 37 36 / 0.04), 0 14px 30px -22px rgb(41 37 36 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(41 37 36 / 0.05), 0 20px 36px -20px rgb(41 37 36 / 0.3);
 
   --font-sans: "IBM Plex Sans", system-ui, "Segoe UI", Roboto, sans-serif;
   --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
@@ -91,38 +91,38 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --surface: #111418;
-  --surface-raised: #171b21;
-  --surface-sunk: #0c0e11;
-  --surface-band: #0d1014;
-  --header-bg: rgb(17 20 24 / 0.88);
-  --ink: #ebe8e1;
-  --ink-2: #bcbfc4;
-  --ink-3: #979ca5;
-  --rule: #262b33;
-  --rule-strong: #3a414c;
-  --control-border: #6d7480;
-  --grid: #21262d;
+  --surface: #171514;
+  --surface-raised: #1f1c1a;
+  --surface-sunk: #100f0e;
+  --surface-band: #131110;
+  --header-bg: rgb(23 21 20 / 0.88);
+  --ink: #efebe6;
+  --ink-2: #c9c3bb;
+  --ink-3: #a39c93;
+  --rule: #2c2826;
+  --rule-strong: #433e3a;
+  --control-border: #7a726a;
+  --grid: #262220;
 
-  /* Dark-surface steps of the same two hues, validated against #111418. */
-  --ochre: #c77420;
-  --indigo: #6c84e8;
-  --ochre-text: #e3a254;
-  --indigo-text: #9db0f7;
-  --ochre-wash: rgb(199 116 32 / 0.14);
-  --indigo-wash: rgb(108 132 232 / 0.14);
+  /* Dark-surface steps of the same two hues, on #171514. */
+  --ochre: #d4af5a;
+  --indigo: #c2bbb3;
+  --ochre-text: #e2c379;
+  --indigo-text: #d6d0c8;
+  --ochre-wash: rgb(212 175 90 / 0.14);
+  --indigo-wash: rgb(194 187 179 / 0.12);
 
-  --neutral-mark: #9a9fa8;
-  --band: rgb(235 232 225 / 0.1);
-  --mark-row: rgb(235 232 225 / 0.07);
-  --zebra: rgb(235 232 225 / 0.025);
-  --row-hover: rgb(235 232 225 / 0.055);
-  --focus: #9db0f7;
-  --focus-ring: 0 0 0 3px rgb(157 176 247 / 0.28);
+  --neutral-mark: #7c756d;
+  --band: rgb(239 235 230 / 0.1);
+  --mark-row: rgb(239 235 230 / 0.07);
+  --zebra: rgb(239 235 230 / 0.025);
+  --row-hover: rgb(239 235 230 / 0.055);
+  --focus: #e2c379;
+  --focus-ring: 0 0 0 3px rgb(226 195 121 / 0.3);
 
-  --card-border: #2b313a;
+  --card-border: #2f2b28;
   --shadow-card: none;
-  --shadow-lift: 0 0 0 1px #3a414c;
+  --shadow-lift: 0 0 0 1px #433e3a;
 }
 
 /* ?present=1: one switch scales type, spacing and (through tokens.ts) the charts for a projector. */
