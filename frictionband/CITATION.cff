@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "FrictionBand: a dated cost-regime engine and model-free tests of side-specific transaction taxes in Indian index derivatives"
+type: software
+version: 0.1.0
+license: MIT
+authors:
+  - name: "FrictionBand authors"
+abstract: >-
+  A Python library and static website. It encodes the statutory trading costs
+  of NSE index futures and options as a dated, source-cited regime table,
+  computes itemised costs for a trade on a given date, and runs two model-free
+  tests of whether side-specific Securities Transaction Tax is capitalised
+  into prices.
+keywords:
+  - securities transaction tax
+  - index derivatives
+  - box spread
+  - put-call-futures parity
+  - no-arbitrage bounds
+  - research software

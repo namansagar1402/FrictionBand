@@ -1,0 +1,49 @@
+check,outcome,variant,n_pre,mean_pre,median_pre,positive_pre,n_post,mean_post,median_post,positive_post
+00_baseline,box_share,box discount / two tax charges,193,0.47928,0.458318,1.0,244,0.062377,0.01977,0.692623
+00_baseline,oi_log_gap,in-the-money retention,193,0.124018,0.099477,1.0,244,0.591824,0.536159,1.0
+00_baseline,oi_log_gap,out-of-the-money retention,193,1.816085,1.63243,1.0,244,1.821378,1.408164,1.0
+00_baseline,oi_log_gap,"log gap, in minus out of the money",193,-2.82993,-2.860532,0.0,244,-1.049402,-0.925094,0.0
+00_baseline,oi_log_gap,"log gap, prior chain within 4 days only",191,-2.82221,-2.860532,0.0,242,-1.049601,-0.925094,0.0
+01_volume,box_share,each leg >= 50 contracts,193,0.475062,0.462107,0.994819,244,0.061541,0.018721,0.680328
+01_volume,box_share,each leg >= 100 contracts (baseline),193,0.47928,0.458318,1.0,244,0.062377,0.01977,0.692623
+01_volume,box_share,each leg >= 500 contracts,192,0.481643,0.4535,1.0,244,0.061855,0.019474,0.67623
+01_volume,box_share,each leg >= 2000 contracts,190,0.484615,0.464055,1.0,244,0.061645,0.018079,0.692623
+02_depth,box_share,1-2 tax charges,18,0.264759,0.241458,1.0,38,-0.030121,-0.020358,0.236842
+02_depth,box_share,2-3 tax charges,10,0.472171,0.414495,1.0,30,0.092991,0.021347,0.8
+02_depth,box_share,3-5 tax charges,67,0.530289,0.451619,1.0,132,0.0876,0.037447,0.780303
+02_depth,box_share,5-8 tax charges,165,0.510413,0.468959,1.0,205,0.074541,0.017806,0.707317
+02_depth,box_share,2.5-5% of index,127,0.357053,0.374474,0.952756,231,0.01242,0.005934,0.52381
+02_depth,oi_log_gap,1-2 tax charges,56,-2.76244,-2.777807,0.017857,133,-1.086741,-1.117638,0.18797
+02_depth,oi_log_gap,2-3 tax charges,120,-2.670561,-2.568738,0.05,129,-1.074688,-1.029915,0.217054
+02_depth,oi_log_gap,3-5 tax charges,167,-3.352677,-3.444804,0.011976,225,-1.364734,-1.346469,0.071111
+02_depth,oi_log_gap,5-8 tax charges,190,-3.365535,-3.29354,0.0,238,-1.229201,-1.193826,0.042017
+02_depth,oi_log_gap,2.5-5% of index,193,-2.146143,-2.070982,0.0,244,-0.438048,-0.258878,0.143443
+08_legs,box_share,"calls only / one tax charge (monthly, exact settlement)",64,0.584506,0.496031,0.90625,56,0.092618,-0.003752,0.5
+08_legs,box_share,"puts only / one tax charge (monthly, exact settlement)",64,0.39387,0.381907,0.796875,56,0.105656,0.024155,0.517857
+08_legs,box_share,"box / two tax charges (monthly, exact settlement)",64,0.489188,0.471164,1.0,56,0.099137,0.02764,0.696429
+08_kinds,oi_log_gap,calls only,193,-2.624311,-2.66534,0.010363,242,-0.754981,-0.914199,0.144628
+08_kinds,oi_log_gap,puts only,192,-2.481065,-2.609915,0.010417,244,-0.670722,-0.828241,0.204918
+09_prior_day,box_share,day before: four-leg box (time value netted out),191,0.403259,0.379589,1.0,242,0.079172,0.031771,0.805785
+09_prior_day,box_share,expiry day: four-leg box,191,0.488519,0.465016,1.0,242,0.085177,0.030487,0.805785
+09_prior_day,box_share,day before: in-the-money call + put only (includes time value),191,-0.281341,-0.08004,0.335079,242,-1.7007,-0.864057,0.004132
+09_prior_day,box_share,expiry day: in-the-money call + put only (baseline statistic),191,0.479604,0.462107,1.0,242,0.062731,0.01977,0.690083
+03_index,box_share,BANKNIFTY,139,0.472327,0.444368,1.0,122,0.087136,0.025913,0.704918
+03_index,box_share,NIFTY,54,0.497177,0.474755,1.0,122,0.037618,0.015845,0.680328
+05_frequency,box_share,monthly (expiring future in panel),64,0.489188,0.471164,1.0,56,0.099137,0.02764,0.696429
+05_frequency,box_share,weekly only,129,0.474364,0.453536,1.0,188,0.051427,0.016379,0.691489
+06_calm,box_share,all index-expiries (baseline),193,0.47928,0.458318,1.0,244,0.062377,0.01977,0.692623
+06_calm,box_share,"drop top decile of index move (> 1.94%; 8 pre, 35 post dropped)",185,0.469983,0.45229,1.0,209,0.04567,0.016613,0.684211
+06_calm,box_share,drop Mar-Jun 2020,193,0.47928,0.458318,1.0,210,0.054749,0.016058,0.67619
+07_narrow,box_share,last 8 / first 8 expiry dates (2019-07-11 to 2019-10-24),8,0.566029,0.517128,1.0,8,0.021146,0.021554,0.875
+07_narrow,box_share,last 12 / first 12 expiry dates (2019-06-13 to 2019-11-21),12,0.512185,0.482766,1.0,12,0.018632,0.015892,0.916667
+07_narrow,box_share,last 26 / first 26 expiry dates (2019-03-07 to 2020-02-27),26,0.493475,0.472106,1.0,26,0.014197,0.012365,0.730769
+03_index,oi_log_gap,BANKNIFTY,139,-3.019855,-3.010322,0.0,122,-1.1299,-1.019585,0.0
+03_index,oi_log_gap,NIFTY,54,-2.34105,-2.183041,0.0,122,-0.968904,-0.859433,0.0
+05_frequency,oi_log_gap,monthly (expiring future in panel),64,-2.198247,-2.096747,0.0,56,-0.934275,-0.854868,0.0
+05_frequency,oi_log_gap,weekly only,129,-3.143324,-3.088981,0.0,188,-1.083695,-1.007619,0.0
+06_calm,oi_log_gap,all index-expiries (baseline),193,-2.82993,-2.860532,0.0,244,-1.049402,-0.925094,0.0
+06_calm,oi_log_gap,"drop top decile of index move (> 1.94%; 8 pre, 35 post dropped)",185,-2.806862,-2.857683,0.0,209,-0.939809,-0.860775,0.0
+06_calm,oi_log_gap,drop Mar-Jun 2020,193,-2.82993,-2.860532,0.0,210,-0.979827,-0.8641,0.0
+07_narrow,oi_log_gap,last 8 / first 8 expiry dates (2019-07-11 to 2019-10-24),8,-3.368223,-3.724559,0.0,8,-1.508928,-1.411408,0.0
+07_narrow,oi_log_gap,last 12 / first 12 expiry dates (2019-06-13 to 2019-11-21),12,-3.220156,-3.280749,0.0,12,-1.333734,-1.163085,0.0
+07_narrow,oi_log_gap,last 26 / first 26 expiry dates (2019-03-07 to 2020-02-27),26,-2.961349,-2.814007,0.0,26,-1.356014,-1.314646,0.0

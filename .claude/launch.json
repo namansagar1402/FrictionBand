@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frictionband-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frictionband/web", "run", "preview", "--", "--port", "4173", "--strictPort"],
+      "port": 4173
+    }
+  ]
+}

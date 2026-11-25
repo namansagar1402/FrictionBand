@@ -1,0 +1,13 @@
+check,outcome,series,window,n_dates,largest_placebo_date,actual,largest_placebo,p_value,n_placebos,rank
+03_index,box_share,BANKNIFTY,20,261,2021-06-03,0.488403,0.141999,0.005435,183,1
+03_index,box_share,NIFTY,20,176,2021-04-01,0.501166,0.075205,0.010101,98,1
+04_windows,box_share,both indices,10,261,2020-03-12,0.510469,-0.159175,0.004464,223,1
+04_windows,box_share,both indices,20,261,2021-04-08,0.494784,0.100623,0.005435,183,1
+04_windows,box_share,both indices,30,261,2021-04-01,0.442369,0.103317,0.006944,143,1
+04_windows,box_share,both indices,40,261,2021-04-01,0.421233,0.071975,0.009615,103,1
+03_index,oi_log_gap,BANKNIFTY,20,261,2019-01-17,-1.723363,-0.707406,0.005435,183,1
+03_index,oi_log_gap,NIFTY,20,176,2019-01-31,-1.520975,0.76646,0.010101,98,1
+04_windows,oi_log_gap,both indices,10,261,2019-01-17,-1.843793,-0.849533,0.004464,223,1
+04_windows,oi_log_gap,both indices,20,261,2019-01-17,-1.622169,-0.699647,0.005435,183,1
+04_windows,oi_log_gap,both indices,30,261,2020-11-26,-1.59255,-0.648072,0.006944,143,1
+04_windows,oi_log_gap,both indices,40,261,2020-11-26,-1.572753,-0.67938,0.009615,103,1

@@ -1,0 +1,92 @@
+/* Design tokens. Charts read these same variables (src/charts/tokens.ts), so change colours here only. */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces and ink: warm paper, not white. */
+  --surface: #faf8f3;
+  --surface-raised: #fffdf9;
+  --surface-sunk: #f2eee5;
+  --ink: #1b1f24;
+  --ink-2: #454b53;
+  --ink-3: #666b73;
+  --rule: #e4dfd4;
+  --rule-strong: #cbc4b5;
+
+  /* The two role colours. Ochre: the taxed / before-change side. Indigo: the untaxed / after-change side. */
+  --ochre: #b45309;
+  --indigo: #3b5bdb;
+  --ochre-text: #a04a08;
+  --indigo-text: #3451c6;
+  --ochre-wash: rgb(180 83 9 / 0.09);
+  --indigo-wash: rgb(59 91 219 / 0.08);
+
+  /* Marks that belong to neither side. */
+  --neutral-mark: #7b7f86;
+  --band: rgb(27 31 36 / 0.09);
+  --mark-row: rgb(27 31 36 / 0.05);
+  --focus: #3451c6;
+  --shadow: 0 1px 0 rgb(27 31 36 / 0.04), 0 8px 24px -16px rgb(27 31 36 / 0.25);
+
+  --font-sans: "IBM Plex Sans", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Type scale (rem, so presentation mode scales everything at once). */
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.375rem;
+  --step-3: 1.75rem;
+  --step-4: clamp(1.75rem, 1.3rem + 1.6vw, 2.25rem);
+  --step-5: clamp(2.5rem, 1.6rem + 3.4vw, 4rem);
+  --step-hero: clamp(1.55rem, 1.05rem + 2.3vw, 2.6rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+  --space-8: 5rem;
+
+  --measure: 68ch;
+  --page-width: 74rem;
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 2rem);
+  --radius: 4px;
+  --notice-space: 4.5rem;
+  --fast: 140ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface: #111418;
+  --surface-raised: #181c22;
+  --surface-sunk: #0c0e11;
+  --ink: #ebe8e1;
+  --ink-2: #bcbfc4;
+  --ink-3: #9297a0;
+  --rule: #262b33;
+  --rule-strong: #3a414c;
+
+  /* Dark-surface steps of the same two hues, validated against #111418. */
+  --ochre: #c77420;
+  --indigo: #6c84e8;
+  --ochre-text: #e3a254;
+  --indigo-text: #9db0f7;
+  --ochre-wash: rgb(199 116 32 / 0.14);
+  --indigo-wash: rgb(108 132 232 / 0.14);
+
+  --neutral-mark: #9a9fa8;
+  --band: rgb(235 232 225 / 0.1);
+  --mark-row: rgb(235 232 225 / 0.06);
+  --focus: #9db0f7;
+  --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 10px 28px -18px rgb(0 0 0 / 0.8);
+}
+
+/* ?present=1: one switch scales type, spacing and (through tokens.ts) the charts for a projector. */
+:root[data-present="1"] {
+  font-size: 125%;
+  --page-width: 82rem;
+}

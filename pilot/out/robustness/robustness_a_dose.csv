@@ -1,0 +1,5 @@
+check,outcome,statistic,n,estimate,boot_low,boot_high,benchmark
+11_dose,box_share,"slope, pooled (benchmark: mean box / mean tax)",193,0.441418,0.405535,0.484306,0.474614
+11_dose,box_share,"slope, index fixed effects (same benchmark)",193,0.370421,0.207055,0.651409,0.474614
+11_dose,box_share,"Bank Nifty / Nifty mean discount, all pre (benchmark: tax ratio)",193,2.236735,nan,nan,2.366335
+11_dose,box_share,"Bank Nifty / Nifty mean discount, common dates (benchmark: tax ratio)",108,2.440657,2.281579,2.554468,2.509819

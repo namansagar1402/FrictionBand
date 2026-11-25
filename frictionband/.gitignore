@@ -1,0 +1,12 @@
+# Raw exchange files and caches are never committed or redistributed.
+# Anchored to this folder so that web/public/data (derived JSON) is still tracked.
+/data/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+/build/
+
+# Website
+web/node_modules/
+web/dist/
