@@ -1,11 +1,13 @@
 # Test A robustness checks
 
+**Note, 2026-11-25: open-interest checks re-run on the corrected panel.** For four index-expiries around Diwali (BANKNIFTY 2017-10-18 and 2018-11-06, BANKNIFTY and NIFTY 2021-11-03) the panel lacked the trading day before expiry, so the open-interest measure compared the expiry close with a chain 5 or 6 calendar days older. The three missing days (2017-10-17, 2018-11-05, 2021-11-02) are now in the panel, and an expiry whose nearest earlier panel day is more than 4 calendar days before it now gets no open-interest values. The open-interest figures below replace the earlier ones. The box discount at the expiry close does not use the day before, so the box figures are unchanged except check 9, whose day-before comparison now covers all 437 index-expiries instead of 433 (check 6a's index-move cutoff moved from 1.9400% to 1.9373% and drops the same 43 index-expiries).
+
 437 index-expiries with a usable index level, 2017-01-05 to 2021-12-30; 120 have an expiring future (exact settlement). Box share = box discount / two old tax charges (1.0 = fully capitalised); main band = legs 3 tax charges to 2.5% of the index in the money, each leg >= 100 contracts. Pre = expiry before 1 Sep 2019. Rows are index-expiries unless marked date-level (mean across indices per expiry date). Bootstrap: moving blocks of 4 expiry dates, 2000 resamples, seed 20190901.
 
-Cross-check against the saved main result:
+Cross-check against the saved pilot output test_a_full.csv (written before the correction above, so its open-interest values for the affected index-expiries are the old ones):
 
-- share_main: 437 index-expiries match test_a_full.csv (largest absolute difference 0.00005); 0 only in the saved file, 0 only here.
-- oi_log_gap: 437 index-expiries match test_a_full.csv (largest absolute difference 0.00005); 0 only in the saved file, 0 only here.
+- share_main: 437 index-expiries are in both this run and test_a_full.csv; 0 differ by more than 0.0001, largest absolute difference 0.00005; 0 only in the saved file, 0 only here.
+- oi_log_gap: 437 index-expiries are in both this run and test_a_full.csv; 4 differ by more than 0.0001 (BANKNIFTY 2017-10-18, BANKNIFTY 2018-11-06, BANKNIFTY 2021-11-03, NIFTY 2021-11-03), largest absolute difference 1.30779; 0 only in the saved file, 0 only here.
 
 ## Box discount
 
@@ -122,12 +124,12 @@ Before and after the change - calls only / one tax charge (monthly, exact settle
 
 | variant | n pre | mean pre | median pre | >0 pre | n post | mean post | median post | >0 post |
 |---|---|---|---|---|---|---|---|---|
-| day before: four-leg box (time value netted out) | 191 | 0.403 | 0.380 | 1.000 | 242 | 0.079 | 0.032 | 0.806 |
-| expiry day: four-leg box | 191 | 0.489 | 0.465 | 1.000 | 242 | 0.085 | 0.030 | 0.806 |
-| day before: in-the-money call + put only (includes time value) | 191 | -0.281 | -0.080 | 0.335 | 242 | -1.701 | -0.864 | 0.004 |
-| expiry day: in-the-money call + put only (baseline statistic) | 191 | 0.480 | 0.462 | 1.000 | 242 | 0.063 | 0.020 | 0.690 |
+| day before: four-leg box (time value netted out) | 193 | 0.403 | 0.378 | 1.000 | 244 | 0.079 | 0.031 | 0.807 |
+| expiry day: four-leg box | 193 | 0.488 | 0.465 | 1.000 | 244 | 0.085 | 0.031 | 0.807 |
+| day before: in-the-money call + put only (includes time value) | 193 | -0.281 | -0.080 | 0.332 | 244 | -1.692 | -0.864 | 0.004 |
+| expiry day: in-the-money call + put only (baseline statistic) | 193 | 0.479 | 0.458 | 1.000 | 244 | 0.062 | 0.020 | 0.693 |
 
-One trading day before expiry the four-leg box sold below its payoff by 0.403 of two tax charges on average before the change (median 0.380, positive on 100% of 191) and by 0.079 after (median 0.032, n = 242), against 0.489 and 0.085 at the expiry close on the same index-expiries; the two-leg statistic (mean -0.281 before, -1.701 after) is dominated by time value on that day and is not a discount measure.
+One trading day before expiry the four-leg box sold below its payoff by 0.403 of two tax charges on average before the change (median 0.378, positive on 100% of 193) and by 0.079 after (median 0.031, n = 244), against 0.488 and 0.085 at the expiry close on the same index-expiries; the two-leg statistic (mean -0.281 before, -1.692 after) is dominated by time value on that day and is not a discount measure.
 
 ### Check 10: inference without independence (date-level)
 
@@ -154,39 +156,38 @@ Each extra point of tax goes with 0.441 points of discount pooled (95% 0.406 to 
 
 | variant | n pre | mean pre | median pre | >0 pre | n post | mean post | median post | >0 post |
 |---|---|---|---|---|---|---|---|---|
-| in-the-money retention | 193 | 0.124 | 0.099 | 1.000 | 244 | 0.592 | 0.536 | 1.000 |
-| out-of-the-money retention | 193 | 1.816 | 1.632 | 1.000 | 244 | 1.821 | 1.408 | 1.000 |
-| log gap, in minus out of the money | 193 | -2.830 | -2.861 | 0.000 | 244 | -1.049 | -0.925 | 0.000 |
-| log gap, prior chain within 4 days only | 191 | -2.822 | -2.861 | 0.000 | 242 | -1.050 | -0.925 | 0.000 |
+| in-the-money retention | 193 | 0.123 | 0.096 | 1.000 | 244 | 0.586 | 0.534 | 1.000 |
+| out-of-the-money retention | 193 | 1.785 | 1.632 | 1.000 | 244 | 1.799 | 1.393 | 1.000 |
+| log gap, in minus out of the money | 193 | -2.829 | -2.866 | 0.000 | 244 | -1.046 | -0.925 | 0.000 |
 
-Before and after the change - in-the-money retention: mean 0.124 before (median 0.099, n = 193) and 0.592 after (median 0.536, n = 244); out-of-the-money retention: mean 1.816 before (median 1.632, n = 193) and 1.821 after (median 1.408, n = 244); log gap, in minus out of the money: mean -2.830 before (median -2.861, n = 193) and -1.049 after (median -0.925, n = 244); log gap, prior chain within 4 days only: mean -2.822 before (median -2.861, n = 191) and -1.050 after (median -0.925, n = 242).
+Before and after the change - in-the-money retention: mean 0.123 before (median 0.096, n = 193) and 0.586 after (median 0.534, n = 244); out-of-the-money retention: mean 1.785 before (median 1.632, n = 193) and 1.799 after (median 1.393, n = 244); log gap, in minus out of the money: mean -2.829 before (median -2.866, n = 193) and -1.046 after (median -0.925, n = 244).
 
 ### Check 2: leg-depth bands
 
 | variant | n pre | mean pre | median pre | >0 pre | n post | mean post | median post | >0 post |
 |---|---|---|---|---|---|---|---|---|
-| 1-2 tax charges | 56 | -2.762 | -2.778 | 0.018 | 133 | -1.087 | -1.118 | 0.188 |
-| 2-3 tax charges | 120 | -2.671 | -2.569 | 0.050 | 129 | -1.075 | -1.030 | 0.217 |
-| 3-5 tax charges | 167 | -3.353 | -3.445 | 0.012 | 225 | -1.365 | -1.346 | 0.071 |
-| 5-8 tax charges | 190 | -3.366 | -3.294 | 0.000 | 238 | -1.229 | -1.194 | 0.042 |
-| 2.5-5% of index | 193 | -2.146 | -2.071 | 0.000 | 244 | -0.438 | -0.259 | 0.143 |
+| 1-2 tax charges | 56 | -2.762 | -2.778 | 0.018 | 133 | -1.094 | -1.136 | 0.188 |
+| 2-3 tax charges | 120 | -2.671 | -2.569 | 0.050 | 129 | -1.073 | -1.030 | 0.225 |
+| 3-5 tax charges | 167 | -3.351 | -3.445 | 0.012 | 225 | -1.363 | -1.346 | 0.071 |
+| 5-8 tax charges | 190 | -3.372 | -3.313 | 0.000 | 238 | -1.228 | -1.188 | 0.042 |
+| 2.5-5% of index | 193 | -2.149 | -2.094 | 0.000 | 244 | -0.428 | -0.249 | 0.143 |
 
-Pre-change means are -3.366 to -2.146 (medians -3.445 to -2.071) and post-change means -1.365 to -0.438 (medians -1.346 to -0.259); pre is below post, as predicted, in mean in 5 and in median in 5 of 5 rows with data on both sides.
+Pre-change means are -3.372 to -2.149 (medians -3.445 to -2.094) and post-change means -1.363 to -0.428 (medians -1.346 to -0.249); pre is below post, as predicted, in mean in 5 and in median in 5 of 5 rows with data on both sides.
 
 ### Check 3a: each index separately
 
 | variant | n pre | mean pre | median pre | >0 pre | n post | mean post | median post | >0 post |
 |---|---|---|---|---|---|---|---|---|
-| BANKNIFTY | 139 | -3.020 | -3.010 | 0.000 | 122 | -1.130 | -1.020 | 0.000 |
-| NIFTY | 54 | -2.341 | -2.183 | 0.000 | 122 | -0.969 | -0.859 | 0.000 |
+| BANKNIFTY | 139 | -3.019 | -3.013 | 0.000 | 122 | -1.129 | -1.020 | 0.000 |
+| NIFTY | 54 | -2.341 | -2.183 | 0.000 | 122 | -0.963 | -0.859 | 0.000 |
 
-Pre-change means are -3.020 to -2.341 (medians -3.010 to -2.183) and post-change means -1.130 to -0.969 (medians -1.020 to -0.859); pre is below post, as predicted, in mean in 2 and in median in 2 of 2 rows with data on both sides.
+Pre-change means are -3.019 to -2.341 (medians -3.013 to -2.183) and post-change means -1.129 to -0.963 (medians -1.020 to -0.859); pre is below post, as predicted, in mean in 2 and in median in 2 of 2 rows with data on both sides.
 
 ### Check 3b: placebo break dates by index, window 20
 
 | series | window | dates | real shift | largest placebo | on | placebos | rank | p |
 |---|---|---|---|---|---|---|---|---|
-| BANKNIFTY | 20 | 261 | -1.723 | -0.707 | 2019-01-17 | 183 | 1 | 0.005 |
+| BANKNIFTY | 20 | 261 | -1.723 | -0.642 | 2019-01-17 | 183 | 1 | 0.005 |
 | NIFTY | 20 | 176 | -1.521 | 0.766 | 2019-01-31 | 98 | 1 | 0.010 |
 
 The real date has the largest absolute shift in 2 of 2 computable rows (0 not computable); the weakest is NIFTY at window 20, rank 1 of 99 (p = 0.0101).
@@ -195,8 +196,8 @@ The real date has the largest absolute shift in 2 of 2 computable rows (0 not co
 
 | series | window | dates | real shift | largest placebo | on | placebos | rank | p |
 |---|---|---|---|---|---|---|---|---|
-| both indices | 10 | 261 | -1.844 | -0.850 | 2019-01-17 | 223 | 1 | 0.004 |
-| both indices | 20 | 261 | -1.622 | -0.700 | 2019-01-17 | 183 | 1 | 0.005 |
+| both indices | 10 | 261 | -1.844 | -0.796 | 2017-07-13 | 223 | 1 | 0.004 |
+| both indices | 20 | 261 | -1.622 | -0.634 | 2019-01-17 | 183 | 1 | 0.005 |
 | both indices | 30 | 261 | -1.593 | -0.648 | 2020-11-26 | 143 | 1 | 0.007 |
 | both indices | 40 | 261 | -1.573 | -0.679 | 2020-11-26 | 103 | 1 | 0.010 |
 
@@ -207,29 +208,29 @@ The real date has the largest absolute shift in 4 of 4 computable rows (0 not co
 | variant | n pre | mean pre | median pre | >0 pre | n post | mean post | median post | >0 post |
 |---|---|---|---|---|---|---|---|---|
 | monthly (expiring future in panel) | 64 | -2.198 | -2.097 | 0.000 | 56 | -0.934 | -0.855 | 0.000 |
-| weekly only | 129 | -3.143 | -3.089 | 0.000 | 188 | -1.084 | -1.008 | 0.000 |
+| weekly only | 129 | -3.142 | -3.093 | 0.000 | 188 | -1.080 | -1.008 | 0.000 |
 
-Pre-change means are -3.143 to -2.198 (medians -3.089 to -2.097) and post-change means -1.084 to -0.934 (medians -1.008 to -0.855); pre is below post, as predicted, in mean in 2 and in median in 2 of 2 rows with data on both sides.
+Pre-change means are -3.142 to -2.198 (medians -3.093 to -2.097) and post-change means -1.080 to -0.934 (medians -1.008 to -0.855); pre is below post, as predicted, in mean in 2 and in median in 2 of 2 rows with data on both sides.
 
 ### Check 6a: excluding high-movement expiries
 
 | variant | n pre | mean pre | median pre | >0 pre | n post | mean post | median post | >0 post |
 |---|---|---|---|---|---|---|---|---|
-| all index-expiries (baseline) | 193 | -2.830 | -2.861 | 0.000 | 244 | -1.049 | -0.925 | 0.000 |
-| drop top decile of index move (> 1.94%; 8 pre, 35 post dropped) | 185 | -2.807 | -2.858 | 0.000 | 209 | -0.940 | -0.861 | 0.000 |
-| drop Mar-Jun 2020 | 193 | -2.830 | -2.861 | 0.000 | 210 | -0.980 | -0.864 | 0.000 |
+| all index-expiries (baseline) | 193 | -2.829 | -2.866 | 0.000 | 244 | -1.046 | -0.925 | 0.000 |
+| drop top decile of index move (> 1.94%; 8 pre, 35 post dropped) | 185 | -2.806 | -2.858 | 0.000 | 209 | -0.936 | -0.861 | 0.000 |
+| drop Mar-Jun 2020 | 193 | -2.829 | -2.866 | 0.000 | 210 | -0.976 | -0.864 | 0.000 |
 
-Pre-change means are -2.830 to -2.807 (medians -2.861 to -2.858) and post-change means -1.049 to -0.940 (medians -0.925 to -0.861); pre is below post, as predicted, in mean in 3 and in median in 3 of 3 rows with data on both sides.
+Pre-change means are -2.829 to -2.806 (medians -2.866 to -2.858) and post-change means -1.046 to -0.936 (medians -0.925 to -0.861); pre is below post, as predicted, in mean in 3 and in median in 3 of 3 rows with data on both sides.
 
 ### Check 6b: post-change distribution with and without Mar-Jun 2020
 
 | sample | n | mean | sd | min | p10 | median | p90 | max | >0 |
 |---|---|---|---|---|---|---|---|---|---|
-| post-change, all | 244 | -1.049 | 0.548 | -2.989 | -1.858 | -0.925 | -0.403 | -0.102 | 0.000 |
-| post-change, excluding Mar-Jun 2020 | 210 | -0.980 | 0.519 | -2.989 | -1.704 | -0.864 | -0.386 | -0.102 | 0.000 |
+| post-change, all | 244 | -1.046 | 0.551 | -2.989 | -1.858 | -0.925 | -0.397 | -0.102 | 0.000 |
+| post-change, excluding Mar-Jun 2020 | 210 | -0.976 | 0.522 | -2.989 | -1.704 | -0.864 | -0.367 | -0.102 | 0.000 |
 | Mar-Jun 2020 only | 34 | -1.479 | 0.531 | -2.472 | -2.195 | -1.352 | -0.829 | -0.356 | 0.000 |
 
-Post-change distribution by sub-period - post-change, all: mean -1.049, median -0.925, n = 244; post-change, excluding Mar-Jun 2020: mean -0.980, median -0.864, n = 210; Mar-Jun 2020 only: mean -1.479, median -1.352, n = 34.
+Post-change distribution by sub-period - post-change, all: mean -1.046, median -0.925, n = 244; post-change, excluding Mar-Jun 2020: mean -0.976, median -0.864, n = 210; Mar-Jun 2020 only: mean -1.479, median -1.352, n = 34.
 
 ### Check 7: narrow windows around 1 Sep 2019 (date-level)
 
@@ -245,18 +246,18 @@ Pre-change means are -3.368 to -2.961 (medians -3.725 to -2.814) and post-change
 
 | variant | n pre | mean pre | median pre | >0 pre | n post | mean post | median post | >0 post |
 |---|---|---|---|---|---|---|---|---|
-| calls only | 193 | -2.624 | -2.665 | 0.010 | 242 | -0.755 | -0.914 | 0.145 |
-| puts only | 192 | -2.481 | -2.610 | 0.010 | 244 | -0.671 | -0.828 | 0.205 |
+| calls only | 193 | -2.601 | -2.656 | 0.010 | 242 | -0.758 | -0.914 | 0.140 |
+| puts only | 192 | -2.508 | -2.620 | 0.010 | 244 | -0.665 | -0.821 | 0.205 |
 
-Pre-change means are -2.624 to -2.481 (medians -2.665 to -2.610) and post-change means -0.755 to -0.671 (medians -0.914 to -0.828); pre is below post, as predicted, in mean in 2 and in median in 2 of 2 rows with data on both sides.
+Pre-change means are -2.601 to -2.508 (medians -2.656 to -2.620) and post-change means -0.758 to -0.665 (medians -0.914 to -0.821); pre is below post, as predicted, in mean in 2 and in median in 2 of 2 rows with data on both sides.
 
 ### Check 10: inference without independence (date-level)
 
 | dates pre | dates post | pre - post | boot 2.5% | boot 97.5% | NW se | NW t | Welch t |
 |---|---|---|---|---|---|---|---|
-| 139 | 122 | -1.887 | -2.052 | -1.689 | 0.101 | -18.664 | -25.044 |
+| 139 | 122 | -1.889 | -2.050 | -1.693 | 0.099 | -19.117 | -25.331 |
 
-The date-level pre-minus-post difference is -1.887; its moving-block bootstrap 95% interval [-2.052, -1.689] excludes zero, and the 4-lag Newey-West t is -18.7 against -25.0 under independence.
+The date-level pre-minus-post difference is -1.889; its moving-block bootstrap 95% interval [-2.050, -1.693] excludes zero, and the 4-lag Newey-West t is -19.1 against -25.3 under independence.
 
 ## Mechanical screen: rows with the wrong sign, an empty side, or missing a 5% threshold
 
@@ -267,12 +268,12 @@ The date-level pre-minus-post difference is -1.887; its moving-block bootstrap 9
 - Capitalisation is partial and differs by depth: the pre-change mean share runs from 0.265 (1-2 tax charges, n = 18) to 0.530 (3-5 tax charges, n = 67); it is 0.479 in the main band, not 1.
 - The post-change share is small but not centred on zero: mean 0.062, median 0.020, positive on 69% of 244 index-expiries, maximum 1.039; within Mar-Jun 2020 the mean is 0.109 (n = 34).
 - By leg, the pre-change discount is 0.585 of one tax charge on calls and 0.394 on puts, positive on 91% and 80% of 64 monthly index-expiries (the box on the same expiries is always positive).
-- The day before expiry the pre-change four-leg discount is 0.403 of two tax charges against 0.489 at the expiry close; after the change it is 0.079 the day before, so the before/after gap that day is 0.324.
+- The day before expiry the pre-change four-leg discount is 0.403 of two tax charges against 0.488 at the expiry close; after the change it is 0.079 the day before, so the before/after gap that day is 0.324.
 - The within-index dose slope is 0.370 with a wide interval (0.207 to 0.651); the pooled slope of 0.441 leans on the level difference between the two indices.
 - box_share: the largest placebo shift reaches 31% of the real shift (both indices, window 10, 2020-03-12); with 223 overlapping placebo dates p cannot fall below 0.0045.
 - oi_log_gap: the largest placebo shift reaches 50% of the real shift (NIFTY, window 20, 2019-01-31); with 98 overlapping placebo dates p cannot fall below 0.0101.
 - Pre-change index-expiries by index: BANKNIFTY 139, NIFTY 54.
-- 4 index-expiries have no chain from the trading day just before expiry (the prior panel day is more than 4 calendar days earlier: BANKNIFTY 2017-10-18, BANKNIFTY 2018-11-06, BANKNIFTY 2021-11-03, NIFTY 2021-11-03); the main open-interest measure includes them, check 9 here excludes them, and check 6 keeps them because their index move cannot be measured.
+- Every index-expiry has a chain from within 4 calendar days before expiry (gaps of 1, 2 calendar days), so the prior-day guard on the open-interest measure removes none.
 
 ## Not computed
 

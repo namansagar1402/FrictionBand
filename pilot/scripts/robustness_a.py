@@ -50,9 +50,21 @@ BLOCK_LENGTH = 4
 RESAMPLES = 2000
 SEED = 20190901
 NEWEY_WEST_LAGS = 4
-MAX_PRIOR_GAP_DAYS = 4              # longer gaps mean the previous trading day is not in the panel
+MAX_PRIOR_GAP_DAYS = 4              # calendar days; a longer gap means the previous trading day is
+                                    # not in the panel, so the expiry gets no open-interest values
 SIGNIFICANCE = 0.05
 NORMAL_CRITICAL = 1.96
+SAVED_ROUNDING = 0.0001             # test_a_full.csv stores four decimals
+RERUN_NOTE = (
+    "**Note, 2026-11-25: open-interest checks re-run on the corrected panel.** For four index-expiries "
+    "around Diwali (BANKNIFTY 2017-10-18 and 2018-11-06, BANKNIFTY and NIFTY 2021-11-03) the panel lacked "
+    "the trading day before expiry, so the open-interest measure compared the expiry close with a chain "
+    "5 or 6 calendar days older. The three missing days (2017-10-17, 2018-11-05, 2021-11-02) are now in "
+    f"the panel, and an expiry whose nearest earlier panel day is more than {MAX_PRIOR_GAP_DAYS} calendar "
+    "days before it now gets no open-interest values. The open-interest figures below replace the earlier "
+    "ones. The box discount at the expiry close does not use the day before, so the box figures are "
+    "unchanged except check 9, whose day-before comparison now covers all 437 index-expiries instead of 433 "
+    "(check 6a's index-move cutoff moved from 1.9400% to 1.9373% and drops the same 43 index-expiries).")
 
 
 class Obs(NamedTuple):
@@ -180,7 +192,13 @@ def leg_share(kind: str) -> Measure:
 
 
 def retention(obs: Obs, band: Band, in_the_money: bool, kinds: Sequence[str]) -> float:
-    """Open interest left at the expiry close as a share of the previous day's."""
+    """Open interest left at the expiry close as a share of the previous trading day's.
+
+    Undefined when the nearest earlier panel day is more than MAX_PRIOR_GAP_DAYS back:
+    that chain is not the previous trading day's (same guard as the main result).
+    """
+    if not obs.adjacent:
+        return math.nan
     low, high = base.band_limits(band, obs.spot)
     now = before = 0.0
     for (strike, kind), (_, _, interest) in obs.today.items():
@@ -316,9 +334,7 @@ def baseline_rows(sample: Sequence[Obs], baseline: dict[str, list[Point]]) -> li
     return [prepost_row("00_baseline", BOX, "box discount / two tax charges", baseline[BOX]),
             prepost_row("00_baseline", GAP, "in-the-money retention", evaluate(sample, oi_retention(True))),
             prepost_row("00_baseline", GAP, "out-of-the-money retention", evaluate(sample, oi_retention(False))),
-            prepost_row("00_baseline", GAP, "log gap, in minus out of the money", baseline[GAP]),
-            prepost_row("00_baseline", GAP, f"log gap, prior chain within {MAX_PRIOR_GAP_DAYS} days only",
-                        [p for p in baseline[GAP] if p[0].adjacent])]
+            prepost_row("00_baseline", GAP, "log gap, in minus out of the money", baseline[GAP])]
 
 
 def volume_rows(sample: Sequence[Obs]) -> list[dict]:
@@ -682,11 +698,17 @@ def sample_qualifications(sample: Sequence[Obs], tables: dict[str, list[dict]]) 
     notes.append("Pre-change index-expiries by index: "
                  + ", ".join(f"{symbol} {count}" for symbol, count in counts.items()) + ".")
     distant = [obs for obs in sample if not obs.adjacent]
-    notes.append(f"{len(distant)} index-expiries have no chain from the trading day just before expiry (the prior "
-                 f"panel day is more than {MAX_PRIOR_GAP_DAYS} calendar days earlier: "
-                 + ", ".join(f"{obs.symbol} {obs.expiry}" for obs in distant)
-                 + "); the main open-interest measure includes them, check 9 here excludes them, and check 6 "
-                 "keeps them because their index move cannot be measured.")
+    if distant:
+        notes.append(f"{len(distant)} index-expiries have no chain from the trading day just before expiry (no "
+                     f"earlier panel day, or one more than {MAX_PRIOR_GAP_DAYS} calendar days earlier: "
+                     + ", ".join(f"{obs.symbol} {obs.expiry}" for obs in distant)
+                     + "); they get no open-interest values, check 9 excludes them, and check 6 keeps them "
+                     "for the box because their index move cannot be measured.")
+    else:
+        gaps = sorted({obs.prior_gap for obs in sample})
+        notes.append(f"Every index-expiry has a chain from within {MAX_PRIOR_GAP_DAYS} calendar days before expiry "
+                     f"(gaps of {', '.join(str(gap) for gap in gaps)} calendar days), so the prior-day guard on "
+                     "the open-interest measure removes none.")
     return notes
 
 
@@ -697,24 +719,28 @@ def cross_check(points: Sequence[Point], field: str) -> str:
     with BASELINE_CSV.open(encoding="utf-8") as handle:
         saved = {(row["symbol"], row["date"]): float(row[field]) for row in csv.DictReader(handle) if row[field]}
     mine = {(obs.symbol, obs.expiry.isoformat()): value for obs, value in points}
-    shared = saved.keys() & mine.keys()
+    shared = sorted(saved.keys() & mine.keys(), key=lambda key: (key[1], key[0]))
     worst = max(abs(saved[key] - mine[key]) for key in shared) if shared else math.nan
-    return (f"{field}: {len(shared)} index-expiries match {BASELINE_CSV.name} (largest absolute difference "
-            f"{worst:.5f}); {len(saved.keys() - mine.keys())} only in the saved file, "
-            f"{len(mine.keys() - saved.keys())} only here.")
+    apart = [key for key in shared if abs(saved[key] - mine[key]) > SAVED_ROUNDING]
+    listed = f" ({', '.join(f'{symbol} {day}' for symbol, day in apart)})" if apart else ""
+    return (f"{field}: {len(shared)} index-expiries are in both this run and {BASELINE_CSV.name}; {len(apart)} "
+            f"differ by more than {SAVED_ROUNDING}{listed}, largest absolute difference {worst:.5f}; "
+            f"{len(saved.keys() - mine.keys())} only in the saved file, {len(mine.keys() - saved.keys())} only here.")
 
 
 def render(sample: Sequence[Obs], tables: dict[str, list[dict]]) -> str:
     checks = [cross_check(evaluate(sample, box_share(MAIN_BAND, base.MIN_CONTRACTS)), "share_main"),
               cross_check(evaluate(sample, oi_gap(base.OI_BAND, BOTH_KINDS)), "oi_log_gap")]
-    lines = ["# Test A robustness checks", "",
+    lines = ["# Test A robustness checks", "", RERUN_NOTE, "",
              f"{len(sample)} index-expiries with a usable index level, {sample[0].expiry} to {sample[-1].expiry}; "
              f"{sum(obs.monthly for obs in sample)} have an expiring future (exact settlement). "
              "Box share = box discount / two old tax charges (1.0 = fully capitalised); main band = legs 3 tax "
              "charges to 2.5% of the index in the money, each leg >= 100 contracts. Pre = expiry before "
              "1 Sep 2019. Rows are index-expiries unless marked date-level (mean across indices per expiry date). "
              f"Bootstrap: moving blocks of {BLOCK_LENGTH} expiry dates, {RESAMPLES} resamples, seed {SEED}.", "",
-             "Cross-check against the saved main result:", "", *[f"- {text}" for text in checks], "",
+             f"Cross-check against the saved pilot output {BASELINE_CSV.name} (written before the correction "
+             "above, so its open-interest values for the affected index-expiries are the old ones):", "",
+             *[f"- {text}" for text in checks], "",
              "## Box discount", "", *outcome_sections(BOX, tables),
              "## Check 12: open-interest outcome (log gap, in-the-money minus out-of-the-money retention)", "",
              *outcome_sections(GAP, tables),
