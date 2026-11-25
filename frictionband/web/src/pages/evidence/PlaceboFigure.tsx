@@ -20,7 +20,7 @@ interface BinRow {
 }
 
 const SUMMARY_COLUMNS: readonly Column<OutcomeView>[] = [
-  { header: "Outcome", cell: (row) => row.heading },
+  { header: "Outcome", cell: (row) => row.heading, wide: true },
   { header: "Shift at the real date", cell: (row) => formatSigned(row.outcome.actual), numeric: true },
   { header: "Largest placebo shift", cell: (row) => formatSigned(row.outcome.largest_placebo), numeric: true },
   { header: "On", cell: (row) => formatDate(row.outcome.largest_placebo_date), numeric: true },
@@ -30,7 +30,7 @@ const SUMMARY_COLUMNS: readonly Column<OutcomeView>[] = [
 ];
 
 const BIN_COLUMNS: readonly Column<BinRow>[] = [
-  { header: "Outcome", cell: (row) => row.outcome },
+  { header: "Outcome", cell: (row) => row.outcome, wide: true },
   { header: "Shift from", cell: (row) => formatSigned(row.from), numeric: true },
   { header: "to", cell: (row) => formatSigned(row.to), numeric: true },
   { header: "Placebo dates", cell: (row) => String(row.count), numeric: true },

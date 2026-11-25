@@ -67,7 +67,7 @@ export function TestBSection({ testB, regimes }: Props) {
       </>}
     >
       <p className="callout callout-caution" role="note">
-        <strong>Suggestive, not established.</strong> {testB.quantiles.pre.n} days before, {testB.quantiles.post.n}{" "}
+        <strong><span aria-hidden="true">△ </span>Suggestive, not established.</strong> {testB.quantiles.pre.n} days before, {testB.quantiles.post.n}{" "}
         after, large day-to-day noise and a single event. No placebo-date test has been run on this series.
       </p>
       <Figure
@@ -87,22 +87,27 @@ export function TestBSection({ testB, regimes }: Props) {
         <GapChart testB={testB} eventLabel={`futures tax ${formatRate(before)} → ${formatRate(after)}`} />
       </Figure>
 
-      <h3 className="sub-heading">Before and after</h3>
-      <DataTable caption="Distribution of the daily gap, in points." columns={columns} rows={lines} rowKey={(row) => row.label} />
-
-      <h3 className="sub-heading">Why this is only suggestive</h3>
-      <ul className="plain-list">
-        <li>One event. The same shift could come from anything else that changed in spring 2026.</li>
-        <li>
-          The gap moves by several points from one day to the next, and strikes disagreed more after the change:
-          the median spread across strikes went from {formatNumber(spread("pre"))} to {formatNumber(spread("post"))} points.
-        </li>
-        <li>
-          Which set of bounds applies depends on a point of law that is unconfirmed: whether a long future held to
-          expiry pays the tax at final settlement.
-        </li>
-        <li>Closing prices are last-half-hour averages, so the future and the options are not quoted at the same instant.</li>
-      </ul>
+      <div className="split">
+        <div>
+          <h3 className="sub-heading">Before and after</h3>
+          <DataTable caption="Distribution of the daily gap, in points." columns={columns} rows={lines} rowKey={(row) => row.label} />
+        </div>
+        <div>
+          <h3 className="sub-heading">Why this is only suggestive</h3>
+          <ul className="plain-list">
+            <li>One event. The same shift could come from anything else that changed in spring 2026.</li>
+            <li>
+              The gap moves by several points from one day to the next, and strikes disagreed more after the change:
+              the median spread across strikes went from {formatNumber(spread("pre"))} to {formatNumber(spread("post"))} points.
+            </li>
+            <li>
+              Which set of bounds applies depends on a point of law that is unconfirmed: whether a long future held to
+              expiry pays the tax at final settlement.
+            </li>
+            <li>Closing prices are last-half-hour averages, so the future and the options are not quoted at the same instant.</li>
+          </ul>
+        </div>
+      </div>
     </Section>
   );
 }

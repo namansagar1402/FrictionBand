@@ -13,7 +13,7 @@ function percentOrDash(value: number | null): string {
 }
 
 const GROUP_COLUMNS: readonly Column<GroupRow>[] = [
-  { header: "Regime", cell: (row) => row.regime_label },
+  { header: "Regime", cell: (row) => row.regime_label, wide: true },
   { header: "Index", cell: (row) => symbolName(row.symbol) },
   { header: "Expiries", cell: (row) => String(row.n), numeric: true },
   { header: "In the money", cell: (row) => percentOrDash(row.oi_itm_mean), numeric: true },
@@ -24,7 +24,7 @@ const GROUP_COLUMNS: readonly Column<GroupRow>[] = [
 export function OiFigure({ testA }: { readonly testA: TestA }) {
   const pooled = pooledInterestByRegime(testA.expiries);
   const pooledColumns: readonly Column<PooledInterest>[] = [
-    { header: "Regime, both indices pooled", cell: (row) => testA.regime_labels[String(row.regime) as "1" | "2" | "3"] },
+    { header: "Regime, both indices pooled", wide: true, cell: (row) => testA.regime_labels[String(row.regime) as "1" | "2" | "3"] },
     { header: "Expiries", cell: (row) => String(row.n), numeric: true },
     { header: "In the money", cell: (row) => percentOrDash(row.itm), numeric: true },
     { header: "Out of the money", cell: (row) => percentOrDash(row.otm), numeric: true },

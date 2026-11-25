@@ -8,9 +8,9 @@ type LoadState =
   | { readonly status: "failed"; readonly message: string }
   | { readonly status: "ready"; readonly data: SiteData };
 
-const DataContext = createContext<SiteData | null>(null);
+const DataContext = createContext<LoadState>({ status: "loading" });
 
-/** Loads the four data files once. Until they pass their checks, pages are not rendered at all. */
+/** Loads the four data files once and shares the outcome with everything below it. */
 export function DataProvider({ children }: { readonly children: ReactNode }) {
   const [state, setState] = useState<LoadState>({ status: "loading" });
 
@@ -29,6 +29,12 @@ export function DataProvider({ children }: { readonly children: ReactNode }) {
     };
   }, []);
 
+  return <DataContext.Provider value={state}>{children}</DataContext.Provider>;
+}
+
+/** Until the files pass their checks, pages are not rendered at all: a status line or the failure is shown instead. */
+export function DataGate({ children }: { readonly children: ReactNode }) {
+  const state = useContext(DataContext);
   if (state.status === "loading") {
     return <p className="loading" role="status">Reading the data files…</p>;
   }
@@ -44,11 +50,18 @@ export function DataProvider({ children }: { readonly children: ReactNode }) {
       />
     );
   }
-  return <DataContext.Provider value={state.data}>{children}</DataContext.Provider>;
+  return <>{children}</>;
 }
 
+/** The checked data. Pages call this; they only render inside <DataGate>, after the files have loaded. */
 export function useSiteData(): SiteData {
-  const data = useContext(DataContext);
-  if (!data) throw new Error("useSiteData must be used inside <DataProvider>.");
-  return data;
+  const state = useContext(DataContext);
+  if (state.status !== "ready") throw new Error("useSiteData must be used inside <DataGate>, after the data has loaded.");
+  return state.data;
+}
+
+/** The data if it has loaded, otherwise null. For the page frame (the footer), which renders either way. */
+export function useLoadedData(): SiteData | null {
+  const state = useContext(DataContext);
+  return state.status === "ready" ? state.data : null;
 }

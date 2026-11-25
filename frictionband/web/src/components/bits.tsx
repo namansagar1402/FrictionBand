@@ -36,34 +36,23 @@ export function SourceText({ text }: { readonly text: string }) {
   );
 }
 
-type StatProps = {
-  value: string;
-  label: ReactNode;
-  detail?: ReactNode;
-  tone?: "ochre" | "indigo" | "ink";
-};
-
-/** One headline number with a short label. The tone bar ties it to a side; the digits stay in ink. */
-export function Stat({ value, label, detail, tone = "ink" }: StatProps) {
-  return (
-    <div className={`stat tone-${tone}`}>
-      <p className="stat-value num">{value}</p>
-      <p className="stat-label">{label}</p>
-      {detail && <p className="stat-detail">{detail}</p>}
-    </div>
-  );
-}
-
 type SectionProps = { id: string; eyebrow?: string; title: string; lead?: ReactNode; children: ReactNode };
 
-/** A page section with a real heading that the browser outline and screen readers can use. */
+/**
+ * A page section with a real heading that the browser outline and screen readers can use.
+ * The heading sits on the left and its short description on the right, so the head uses the full width.
+ */
 export function Section({ id, eyebrow, title, lead, children }: SectionProps) {
   return (
     <section className="section" aria-labelledby={id}>
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 id={id}>{title}</h2>
-      {lead && <p className="lead">{lead}</p>}
-      {children}
+      <div className={lead ? "section-head has-lead" : "section-head"}>
+        <div>
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          <h2 id={id}>{title}</h2>
+        </div>
+        {lead && <p className="section-lead">{lead}</p>}
+      </div>
+      <div className="section-body">{children}</div>
     </section>
   );
 }
@@ -75,22 +64,4 @@ export function jumpTo(id: string): void {
   target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
   if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
   target.focus({ preventScroll: true });
-}
-
-export interface Jump {
-  readonly id: string;
-  readonly label: string;
-}
-
-/** "On this page" links for long pages. */
-export function JumpList({ jumps }: { readonly jumps: readonly Jump[] }) {
-  return (
-    <ul className="jump-list" aria-label="On this page">
-      {jumps.map((jump) => (
-        <li key={jump.id}>
-          <button type="button" className="jump-link" onClick={() => jumpTo(jump.id)}>{jump.label}</button>
-        </li>
-      ))}
-    </ul>
-  );
 }

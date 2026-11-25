@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Field, NumberField, Segmented, type Choice } from "../../components/controls";
+import { StatCard, StatGrid } from "../../components/Stat";
 import type { Regimes } from "../../data/types";
 import { exerciseOrSell, type ExerciseChoice, type OptionType } from "../../lib/costs";
 import { formatDate, formatRate, formatRupees } from "../../lib/format";
@@ -74,7 +75,7 @@ export function ExerciseTrap({ regimes }: { readonly regimes: Regimes }) {
           </button>
         ))}
       </div>
-      <form className="calc-form calc-form-wide" onSubmit={(event) => event.preventDefault()} aria-label="Expiring option">
+      <form className="form-panel form-panel-wide card" onSubmit={(event) => event.preventDefault()} aria-label="Expiring option">
         <Field label="Expiry date">
           {(id) => (
             <input id={id} className="input num" type="date" min={regimes.coverage_from} value={form.date} onChange={(event) => patch({ date: event.target.value })} />
@@ -86,16 +87,16 @@ export function ExerciseTrap({ regimes }: { readonly regimes: Regimes }) {
       </form>
 
       {outcome.ok ? (
-        <div>
-          <dl className="summary-strip">
-            <div><dt>Intrinsic value</dt><dd className="num">{formatRupees(outcome.choice.intrinsic)}</dd></div>
-            <div>
-              <dt>Tax if exercised ({formatRate(outcome.choice.rate)} of {outcome.choice.base === "settlement" ? "index level" : "intrinsic"})</dt>
-              <dd className="num">{formatRupees(outcome.choice.taxIfExercised)}</dd>
-            </div>
-            <div><dt>Kept after tax</dt><dd className="num">{formatRupees(outcome.choice.netIfExercised)}</dd></div>
-            <div><dt>Tax if sold at intrinsic value instead</dt><dd className="num">{formatRupees(outcome.choice.taxIfSoldAtIntrinsic)}</dd></div>
-          </dl>
+        <div className="trap-result">
+          <StatGrid>
+            <StatCard label="Intrinsic value" value={formatRupees(outcome.choice.intrinsic)} />
+            <StatCard
+              label="Tax if exercised" value={formatRupees(outcome.choice.taxIfExercised)}
+              detail={`${formatRate(outcome.choice.rate)} of ${outcome.choice.base === "settlement" ? "index level" : "intrinsic"}`}
+            />
+            <StatCard emphasis label="Kept after tax" value={formatRupees(outcome.choice.netIfExercised)} />
+            <StatCard label="Tax if sold at intrinsic value instead" value={formatRupees(outcome.choice.taxIfSoldAtIntrinsic)} />
+          </StatGrid>
           <Verdict choice={outcome.choice} />
           <p className="field-hint">Per unit of the index, on {formatDate(form.date)}. Taxes only; brokerage and other charges are left out.</p>
         </div>

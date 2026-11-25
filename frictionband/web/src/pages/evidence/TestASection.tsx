@@ -21,7 +21,7 @@ const MODES = [
 const SPIKE_LEVEL = 0.25;
 
 const GROUP_COLUMNS: readonly Column<GroupRow>[] = [
-  { header: "Regime", cell: (row) => row.regime_label },
+  { header: "Regime", cell: (row) => row.regime_label, wide: true },
   { header: "Index", cell: (row) => symbolName(row.symbol) },
   { header: "Expiries", cell: (row) => String(row.n), numeric: true },
   { header: "Mean share", cell: (row) => formatNumber(row.mean_share), numeric: true },
@@ -84,13 +84,15 @@ export function TestASection({ testA }: { readonly testA: TestA }) {
         <BoxShareChart testA={testA} mode={mode} />
       </Figure>
 
-      <h3 className="sub-heading">By regime and index</h3>
-      <DataTable
-        caption="Box discount by tax regime and index. Share = discount divided by two tax charges at the old rate."
-        columns={GROUP_COLUMNS} rows={testA.groups}
-        rowKey={(row) => `${row.regime}-${row.symbol}`}
-        footer={<PooledRows testA={testA} />}
-      />
+      <div>
+        <h3 className="sub-heading">By regime and index</h3>
+        <DataTable
+          caption="Box discount by tax regime and index. Share = discount divided by two tax charges at the old rate."
+          columns={GROUP_COLUMNS} rows={testA.groups}
+          rowKey={(row) => `${row.regime}-${row.symbol}`}
+          footer={<PooledRows testA={testA} />}
+        />
+      </div>
 
       <PlaceboFigure placebo={testA.placebo} event={testA.event} />
       <OiFigure testA={testA} />

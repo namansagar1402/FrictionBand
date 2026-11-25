@@ -1,0 +1,295 @@
+/* Tables, status marks and form controls. */
+
+/* --------------------------------------------------------------- tables */
+
+.table-frame {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* The caption stays put above the scrolling area, so it reads in full on a phone. */
+.table-caption {
+  padding: 0.8rem 1.1rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: var(--step--1);
+  line-height: 1.45;
+}
+
+.table-scroll { overflow-x: auto; }
+.table-scroll.is-tall { max-height: 26rem; overflow-y: auto; }
+.table-scroll:focus-visible { outline-offset: -2px; }
+
+.data-table {
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1.45;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+/*
+ * Short cells (dates, numbers, an index name) stay on one line. Columns of longer text are marked wide
+ * and wrap; column labels may always wrap. A table too wide for its frame scrolls inside it.
+ */
+.data-table th,
+.data-table td { white-space: nowrap; }
+.data-table th.num,
+.data-table td.num { text-align: right; }
+.data-table thead th,
+.data-table .col-wide,
+.data-table td:has(.source-text) { white-space: normal; }
+
+/* Column labels: sentence case, small and firm, on a tinted row that stays put while the body scrolls. */
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 0.65rem;
+  border-bottom: 0;
+  background: var(--surface-sunk);
+  box-shadow: inset 0 -1px 0 var(--rule-strong);
+  color: var(--ink-2);
+  font-weight: 600;
+  letter-spacing: 0.012em;
+  line-height: 1.3;
+  vertical-align: bottom;
+}
+
+.data-table tbody th { font-weight: 500; }
+.data-table .col-wide { min-width: 9.5rem; }
+.data-table td:has(.source-text) { min-width: 14rem; }
+.data-table tbody tr:nth-child(even) > * { background: var(--zebra); }
+.data-table tbody tr { transition: background var(--fast); }
+.data-table tbody tr:hover > * { background: var(--row-hover); }
+.data-table tbody tr:last-child > * { border-bottom: 0; }
+.data-table tbody tr.is-marked > * { background: var(--mark-row); font-weight: 600; }
+.data-table tbody tr.is-marked > :first-child { box-shadow: inset 3px 0 0 var(--ink); }
+
+.data-table tfoot th,
+.data-table tfoot td { font-weight: 500; }
+.data-table tfoot tr:first-child > * { border-top: 1px solid var(--rule-strong); }
+.data-table tfoot tr:last-child > * { border-bottom: 0; }
+.data-table tr.total-row > * { background: var(--surface-sunk); font-size: var(--step-0); font-weight: 600; }
+
+.tag {
+  display: inline-block;
+  margin-left: var(--space-1);
+  padding: 0.05rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  vertical-align: 0.08em;
+}
+
+.status { white-space: nowrap; }
+.status-verified { color: var(--ink); font-weight: 600; }
+.status-secondary { color: var(--ink-2); }
+.status-unverified { color: var(--ink-2); font-style: italic; }
+.source-text { overflow-wrap: anywhere; }
+
+.status-key {
+  display: grid;
+  gap: var(--space-2) var(--space-6);
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: var(--step--1);
+}
+
+@container (min-width: 54rem) {
+  .status-key { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ------------------------------------------------------------- controls */
+
+.segmented { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.segmented legend,
+.field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  padding: 0;
+  color: var(--ink);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.segmented-track {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--control-border);
+  border-radius: calc(var(--radius) + 3px);
+  background: var(--surface);
+}
+
+.form-panel .segmented-track { display: flex; }
+.form-panel .segmented-option { flex: 1; text-align: center; }
+
+.segmented-option { position: relative; display: block; }
+
+.segmented-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented-option span {
+  display: block;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  font-size: var(--step--1);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background var(--fast), color var(--fast);
+}
+
+.segmented-option:hover span { background: var(--surface-sunk); color: var(--ink); }
+.segmented-option input:checked + span { background: var(--ink); color: var(--surface); }
+.segmented-option input:disabled { cursor: not-allowed; }
+.segmented-option input:disabled + span { background: transparent; color: var(--ink-3); text-decoration: line-through; }
+.segmented-option input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.input-wrap { position: relative; }
+
+.input-prefix {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  min-height: 2.7rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color var(--fast), box-shadow var(--fast);
+}
+
+.input-prefix + .input { padding-left: 1.9rem; }
+.input:hover { border-color: var(--ink); }
+.input:focus-visible { outline: none; border-color: var(--focus); box-shadow: var(--focus-ring); }
+
+.field-hint {
+  margin-top: 0.4rem;
+  color: var(--ink-3);
+  font-size: var(--step--2);
+  line-height: 1.45;
+}
+
+.button {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  font-size: var(--step--1);
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  transition: border-color var(--fast), background var(--fast), color var(--fast);
+}
+
+.button:hover { border-color: var(--ink); background: var(--surface-sunk); }
+.button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+
+/* ------------------------------------------------------ on-this-page nav */
+
+.toc-list {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+
+.toc-link {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-left: 2px solid var(--rule);
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--step--1);
+  line-height: 1.4;
+  text-align: left;
+  transition: color var(--fast), border-color var(--fast), background var(--fast);
+}
+
+.toc-link:hover { border-left-color: var(--ink-3); color: var(--ink); }
+.toc-link[aria-current="location"] { border-left-color: var(--ink); color: var(--ink); font-weight: 600; }
+
+.toc-sidebar-title { margin-bottom: var(--space-3); }
+
+/* The contents panel in a page header: numbered rows with a fact about each section. */
+.contents-list {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  counter-reset: contents;
+}
+
+.contents-list li { counter-increment: contents; border-top: 1px solid var(--rule); }
+.contents-list li:first-child { border-top: 0; }
+
+.contents-link {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0.5rem 0.4rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  text-align: left;
+  transition: background var(--fast);
+}
+
+.contents-link::before {
+  content: counter(contents, decimal-leading-zero);
+  color: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+}
+
+.contents-link:hover { background: var(--row-hover); }
+.contents-label { color: var(--ink); font-weight: 500; }
+.contents-note { color: var(--ink-3); font-variant-numeric: tabular-nums lining-nums; text-align: right; }
+
+/* On a phone, long-text cells keep a readable width and the table scrolls sideways instead of crushing them. */
+@media (max-width: 40em) {
+  .data-table td.col-wide { min-width: 11rem; }
+  .data-table td:has(.source-text) { min-width: 17rem; }
+}
+
+@media (max-width: 30em) {
+  .data-table th,
+  .data-table td { padding-inline: 0.75rem; }
+  .table-caption { padding-inline: 0.75rem; }
+}

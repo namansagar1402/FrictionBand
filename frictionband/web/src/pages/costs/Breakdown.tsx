@@ -1,14 +1,15 @@
 import { SourceText, StatusBadge } from "../../components/bits";
 import { DataTable, type Column } from "../../components/DataTable";
+import { StatCard, StatGrid } from "../../components/Stat";
 import type { DatedEntry, SeriesKey } from "../../data/types";
 import { SERIES_KEYS, type CostBreakdown, type CostLine } from "../../lib/costs";
 import { formatDate, formatNumber, formatRate, formatRupees } from "../../lib/format";
 import { SERIES_LABEL, SERIES_WHO_PAYS } from "../../lib/regimeText";
 
 const LINE_COLUMNS: readonly Column<CostLine>[] = [
-  { header: "Charge", cell: (line) => line.label },
+  { header: "Charge", cell: (line) => line.label, wide: true },
   { header: "Rate", cell: (line) => (line.rate === null ? "flat" : formatRate(line.rate)), numeric: true },
-  { header: "Applied to", cell: (line) => line.baseLabel },
+  { header: "Applied to", cell: (line) => line.baseLabel, wide: true },
   { header: "Base", cell: (line) => formatRupees(line.base), numeric: true },
   { header: "Amount", cell: (line) => formatRupees(line.amount), numeric: true },
 ];
@@ -20,12 +21,12 @@ export function BreakdownTable({ breakdown }: { readonly breakdown: CostBreakdow
   const stt = breakdown.total - breakdown.totalExcludingStt;
   return (
     <>
-      <dl className="summary-strip">
-        <div><dt>Quantity</dt><dd className="num">{formatNumber(input.quantity, 0)} units</dd></div>
-        <div><dt>{input.side === "exercise" ? "Traded turnover" : "Turnover"}</dt><dd className="num">{formatRupees(turnover)}</dd></div>
-        <div><dt>Of which tax (STT)</dt><dd className="num">{formatRupees(stt)}</dd></div>
-        <div className="summary-total"><dt>Total cost</dt><dd className="num">{formatRupees(breakdown.total)}</dd></div>
-      </dl>
+      <StatGrid compact>
+        <StatCard label="Quantity" value={`${formatNumber(input.quantity, 0)} units`} />
+        <StatCard label={input.side === "exercise" ? "Traded turnover" : "Turnover"} value={formatRupees(turnover)} />
+        <StatCard label="Of which tax (STT)" value={formatRupees(stt)} />
+        <StatCard emphasis label="Total cost" value={formatRupees(breakdown.total)} />
+      </StatGrid>
       <DataTable
         caption={`Itemised cost on ${formatDate(input.date)}. Shown to two decimals; totals add the unrounded amounts.`}
         columns={LINE_COLUMNS} rows={breakdown.lines} rowKey={(line) => line.key}
@@ -45,8 +46,8 @@ interface InForceRow {
 }
 
 const IN_FORCE_COLUMNS: readonly Column<InForceRow>[] = [
-  { header: "Charge", cell: (row) => SERIES_LABEL[row.key] },
-  { header: "Who pays", cell: (row) => SERIES_WHO_PAYS[row.key] },
+  { header: "Charge", cell: (row) => SERIES_LABEL[row.key], wide: true },
+  { header: "Who pays", cell: (row) => SERIES_WHO_PAYS[row.key], wide: true },
   { header: "In force since", cell: (row) => formatDate(row.entry.effective_from), numeric: true },
   { header: "Status", cell: (row) => <StatusBadge status={row.entry.status} /> },
   { header: "Source", cell: (row) => <SourceText text={row.entry.source} /> },

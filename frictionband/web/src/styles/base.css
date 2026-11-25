@@ -7,9 +7,10 @@
 }
 
 html {
+  font-size: calc(var(--root-size) * var(--present-scale));
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: calc(var(--header-offset) + 1.75rem);
 }
 
 body {
@@ -18,9 +19,17 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--step-0);
-  line-height: 1.55;
+  font-variant-numeric: lining-nums;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 h1,
@@ -28,10 +37,23 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.012em;
   text-wrap: balance;
+}
+
+/* Display face for page and section titles; the sans carries everything else. */
+h1,
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.014em;
+}
+
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.006em;
 }
 
 h1 { font-size: var(--step-4); }
@@ -43,6 +65,7 @@ p,
 ul,
 ol,
 dl,
+dd,
 figure {
   margin: 0;
 }
@@ -52,7 +75,8 @@ p + p { margin-top: var(--space-3); }
 a {
   color: var(--indigo-text);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.2em;
+  transition: color var(--fast), text-decoration-color var(--fast);
 }
 
 a:hover { text-decoration-thickness: 2px; }
@@ -60,7 +84,7 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 main:focus { outline: none; }
@@ -69,20 +93,20 @@ main:focus { outline: none; }
 strong { font-weight: 600; }
 
 var {
+  font-family: var(--font-serif);
   font-style: italic;
-  font-family: var(--font-sans);
 }
 
 sub,
 sup { font-size: 0.72em; line-height: 0; }
 
-/* Every number: monospaced, tabular figures. */
+::selection { background: var(--indigo-wash); }
+
+/* Every number: the text face with lining, tabular figures, so columns of digits line up. */
 .num,
 td.num,
 th.num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "zero" 0;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 button,

@@ -7,8 +7,11 @@ export function px(tokens: ChartTokens, size: number): number {
   return Math.round(size * tokens.scale);
 }
 
+/** Smallest text in any chart, in CSS pixels before presentation scaling. */
+export const LABEL_SIZE = 12;
+
 export function axisLabel(tokens: ChartTokens) {
-  return { color: tokens.ink3, fontFamily: tokens.mono, fontSize: px(tokens, 11) };
+  return { color: tokens.ink2, fontFamily: tokens.sans, fontSize: px(tokens, LABEL_SIZE) };
 }
 
 export function timeAxis(tokens: ChartTokens, min: string, max: string): NonNullable<ChartOption["xAxis"]> {
@@ -16,7 +19,7 @@ export function timeAxis(tokens: ChartTokens, min: string, max: string): NonNull
     type: "time", min, max,
     axisLine: { lineStyle: { color: tokens.ruleStrong } },
     axisTick: { lineStyle: { color: tokens.ruleStrong } },
-    axisLabel: { ...axisLabel(tokens), hideOverlap: true },
+    axisLabel: { ...axisLabel(tokens), hideOverlap: true, margin: px(tokens, 10) },
     splitLine: { show: false },
   };
 }
@@ -33,7 +36,7 @@ export function valueAxis(tokens: ChartTokens, options: ValueAxisOptions = {}): 
     type: "value", min: options.min, max: options.max, interval: options.interval,
     axisLine: { show: false }, axisTick: { show: false },
     axisLabel: { ...axisLabel(tokens), formatter: options.formatter, showMinLabel: true, showMaxLabel: true },
-    splitLine: { lineStyle: { color: tokens.rule, width: 1 } },
+    splitLine: { lineStyle: { color: tokens.grid, width: 1 } },
   };
 }
 
@@ -68,8 +71,8 @@ export function itemTooltip(tokens: ChartTokens, lookup: TipLookup): NonNullable
   return {
     trigger: "item", confine: true, padding: 0, borderWidth: 1,
     backgroundColor: tokens.raised, borderColor: tokens.ruleStrong,
-    textStyle: { color: tokens.ink, fontFamily: tokens.sans, fontSize: px(tokens, 12) },
-    extraCssText: "box-shadow: 0 6px 20px rgb(0 0 0 / 0.14); border-radius: 4px;",
+    textStyle: { color: tokens.ink, fontFamily: tokens.sans, fontSize: px(tokens, 13) },
+    extraCssText: "box-shadow: 0 8px 24px rgb(0 0 0 / 0.16); border-radius: 8px; font-variant-numeric: tabular-nums lining-nums;",
     formatter: (params: TooltipComponentFormatterCallbackParams) => {
       const item = Array.isArray(params) ? params[0] : params;
       if (!item || item.seriesIndex === undefined) return "";
@@ -88,11 +91,11 @@ export function dateRule(tokens: ChartTokens, date: string, label: string, optio
   const strong = options.strong ?? true;
   return {
     xAxis: date,
-    lineStyle: { color: strong ? tokens.ink : tokens.ink3, width: strong ? 1.25 : 1, type: strong ? "solid" as const : "dashed" as const },
+    lineStyle: { color: strong ? tokens.ink : tokens.ink3, width: strong ? 1.5 : 1, type: strong ? "solid" as const : "dashed" as const },
     label: {
       formatter: label, position: "end" as const, align: options.align ?? "center",
       color: strong ? tokens.ink : tokens.ink2, fontFamily: tokens.sans,
-      fontSize: px(tokens, 11), fontWeight: strong ? 600 : 400, lineHeight: px(tokens, 14),
+      fontSize: px(tokens, LABEL_SIZE), fontWeight: strong ? 600 : 400, lineHeight: px(tokens, 16),
     },
   };
 }
@@ -104,8 +107,8 @@ export function levelSegment(tokens: ChartTokens, from: string, to: string, leve
     lineStyle: { color, width: 2, type: "solid" as const },
     label: {
       formatter: label, position: "insideEndTop" as const, color: tokens.ink,
-      fontFamily: tokens.mono, fontSize: px(tokens, 11), fontWeight: 600,
-      backgroundColor: tokens.surface, padding: [2, 4], borderRadius: 2,
+      fontFamily: tokens.sans, fontSize: px(tokens, LABEL_SIZE), fontWeight: 600,
+      backgroundColor: tokens.raised, padding: [2, 5], borderRadius: 3,
     },
   };
   const end = { coord: [to, level] };

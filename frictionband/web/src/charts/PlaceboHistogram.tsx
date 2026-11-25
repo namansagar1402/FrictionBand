@@ -42,7 +42,7 @@ function buildOption(outcome: PlaceboOutcome, bins: readonly Bin[], tokens: Char
   // The real shift sits far outside the placebos; align its label so it never leaves the plot.
   const actualOnRight = outcome.actual > 0;
   return {
-    grid: { top: px(tokens, 40), right: px(tokens, 18), bottom: px(tokens, 30), left: px(tokens, 34) },
+    grid: { top: px(tokens, 40), right: px(tokens, 18), bottom: px(tokens, 32), left: px(tokens, 38) },
     xAxis: {
       type: "value", min: lowest - 2 * step, max: highest + 2 * step,
       axisLine: { lineStyle: { color: tokens.ruleStrong } }, axisTick: { lineStyle: { color: tokens.ruleStrong } },
@@ -67,7 +67,7 @@ function buildOption(outcome: PlaceboOutcome, bins: readonly Bin[], tokens: Char
           label: {
             formatter: `real date ${formatSigned(outcome.actual)}`, position: "end",
             align: actualOnRight ? "right" : "left", padding: actualOnRight ? [0, 8, 0, 0] : [0, 0, 0, 8],
-            color: tokens.ink, fontFamily: tokens.sans, fontSize: px(tokens, 12), fontWeight: 600,
+            color: tokens.ink, fontFamily: tokens.sans, fontSize: px(tokens, 13), fontWeight: 600,
           },
         }],
       },

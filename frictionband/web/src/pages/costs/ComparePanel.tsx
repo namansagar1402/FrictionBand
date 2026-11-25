@@ -9,7 +9,7 @@ function signedRupees(value: number): string {
 }
 
 const COLUMNS: readonly Column<ComparedLine>[] = [
-  { header: "Charge", cell: (line) => (line.changed ? <><span aria-hidden="true">▸ </span>{line.label} <span className="tag">changed</span></> : line.label) },
+  { header: "Charge", wide: true, cell: (line) => (line.changed ? <><span aria-hidden="true">▸ </span>{line.label} <span className="tag">changed</span></> : line.label) },
   { header: "Previous regime", cell: (line) => formatRupees(line.before), numeric: true },
   { header: "This date", cell: (line) => formatRupees(line.after), numeric: true },
   { header: "Change", cell: (line) => (line.changed ? signedRupees(line.delta) : "no change"), numeric: true },
@@ -26,8 +26,8 @@ export function ComparePanel({ comparison, date }: Props) {
   const movedLines = comparison.lines.filter((line) => line.changed).length;
   const names = changedSeries.map((key) => SERIES_LABEL[key]).join(", ");
   return (
-    <>
-      <p>
+    <div className="split is-aside-first">
+      <p className="compare-reading">
         The most recent change before this date took effect on <strong>{formatDate(comparison.changeDate)}</strong>.
         Rows that changed: <strong>{names || "none"}</strong>. Below, the same order is priced on{" "}
         {formatDate(comparison.previousDate)}, the last day of the previous regime.
@@ -46,6 +46,6 @@ export function ComparePanel({ comparison, date }: Props) {
           </tr>
         }
       />
-    </>
+    </div>
   );
 }

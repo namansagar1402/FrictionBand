@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import type { BoundsByPeriod, GapDay, Period, TestB } from "../data/types";
 import { addDays } from "../lib/dates";
 import { formatDate, formatSigned } from "../lib/format";
-import { dateRule, itemTooltip, px, timeAxis, tooltipNode, valueAxis } from "./common";
+import { dateRule, itemTooltip, LABEL_SIZE, px, timeAxis, tooltipNode, valueAxis } from "./common";
 import { EChart } from "./EChart";
 import type { ChartOption, LineSeriesOption } from "./echarts";
 import { useChartTokens, type ChartTokens } from "./tokens";
@@ -23,7 +23,7 @@ function gapSeries(days: readonly GapDay[], tokens: ChartTokens, name: string): 
   return {
     type: "line", name, symbol: "circle", symbolSize: px(tokens, 5.5),
     lineStyle: { color: tokens.ink3, width: 1 },
-    itemStyle: { color: tokens.neutral, borderColor: tokens.surface, borderWidth: 1 },
+    itemStyle: { color: tokens.neutral, borderColor: tokens.raised, borderWidth: 1 },
     data: days.map((day) => [day.d, day.gap]),
   };
 }
@@ -37,9 +37,11 @@ function boundSeries(
   const last = testB.days.at(-1)?.d ?? testB.event;
   const pre = bounds.pre[edge];
   const post = bounds.post[edge];
+  // The legend names each bound, so on a phone the end label carries the value alone.
+  const endText = tokens.narrow ? formatSigned(post, 1) : `${style.endLabel} ${formatSigned(post, 1)}`;
   const label = (text: string, align: "left" | "right") => ({
     show: true, formatter: text, position: style.labelAbove ? "top" as const : "bottom" as const, align,
-    color: tokens.ink, fontFamily: tokens.mono, fontSize: px(tokens, 11), distance: px(tokens, 4),
+    color: tokens.ink, fontFamily: tokens.sans, fontSize: px(tokens, LABEL_SIZE), distance: px(tokens, 4),
     backgroundColor: tokens.raised, padding: [1, 3], borderRadius: 2,
   });
   return {
@@ -50,7 +52,7 @@ function boundSeries(
     data: [
       { value: [first, pre], label: style.endLabel === null ? undefined : label(formatSigned(pre, 1), "left") },
       [testB.event, pre], [testB.event, post],
-      { value: [last, post], label: style.endLabel === null ? undefined : label(`${style.endLabel} ${formatSigned(post, 1)}`, "right") },
+      { value: [last, post], label: style.endLabel === null ? undefined : label(endText, "right") },
     ],
   };
 }
@@ -92,7 +94,7 @@ function buildOption(testB: TestB, eventLabel: string, tokens: ChartTokens): Cha
     },
   };
   return {
-    grid: { top: px(tokens, 46), right: px(tokens, 14), bottom: px(tokens, 28), left: px(tokens, 40) },
+    grid: { top: px(tokens, 50), right: px(tokens, 16), bottom: px(tokens, 32), left: px(tokens, 44) },
     xAxis: timeAxis(tokens, addDays(first, -4), addDays(last, 4)),
     yAxis: valueAxis(tokens, { min: -25, max: 20, interval: 5, formatter: (value) => formatSigned(value, 0) }),
     tooltip: itemTooltip(tokens, (seriesIndex, dataIndex) => {
@@ -128,5 +130,5 @@ export function GapChart({ testB, eventLabel }: Props) {
     `Daily gap between the Nifty future and the option-implied forward, ${pre.n} days before and ${post.n} days after ` +
     `${formatDate(testB.event)}. The 20th percentile moves from ${formatSigned(pre.p20, 1)} to ${formatSigned(post.p20, 1)}; ` +
     `the 80th percentile stays near ${formatSigned(post.p80, 1)}.`;
-  return <EChart option={option} height={px(tokens, 420)} ariaLabel={label} />;
+  return <EChart option={option} height={px(tokens, 440)} ariaLabel={label} />;
 }

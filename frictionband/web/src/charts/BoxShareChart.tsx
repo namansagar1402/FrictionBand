@@ -23,7 +23,7 @@ function markStyle(tokens: ChartTokens, symbol: IndexSymbol, after: boolean) {
   const hollow = symbol === "NIFTY";
   return {
     symbol: hollow ? "diamond" : "circle",
-    itemStyle: { color: hollow ? tokens.surface : color, borderColor: color, borderWidth: hollow ? 1.25 : 0, opacity: 0.85 },
+    itemStyle: { color: hollow ? tokens.raised : color, borderColor: color, borderWidth: hollow ? 1.25 : 0, opacity: 0.85 },
     color,
   };
 }
@@ -48,8 +48,10 @@ function referenceLines(testA: TestA, tokens: ChartTokens, compact: boolean) {
   const first = testA.expiries[0]?.d ?? testA.event;
   const last = testA.expiries.at(-1)?.d ?? testA.event;
   const { headline } = testA;
+  // On a phone the label wraps so it cannot run into the opt-out label beside it.
+  const eventNote = tokens.narrow ? "exercise tax moves\nto intrinsic value" : "exercise tax moves to intrinsic value";
   const rules = [
-    dateRule(tokens, testA.event, `${formatDate(testA.event)}\nexercise tax moves to intrinsic value`),
+    dateRule(tokens, testA.event, `${formatDate(testA.event)}\n${eventNote}`),
     ...(compact ? [] : [dateRule(tokens, testA.opt_out_start, `${formatDate(testA.opt_out_start)}\nopt-out available`, { strong: false })]),
     { yAxis: 0, lineStyle: { color: tokens.ink3, width: 1, type: "solid" as const }, label: { show: false } },
   ];
@@ -92,7 +94,7 @@ function buildOption(testA: TestA, mode: BoxShareMode, compact: boolean, tokens:
   const first = testA.expiries[0]?.d ?? testA.event;
   const last = testA.expiries.at(-1)?.d ?? testA.event;
   return {
-    grid: { top: px(tokens, 46), right: px(tokens, 14), bottom: px(tokens, 28), left: px(tokens, 38) },
+    grid: { top: px(tokens, tokens.narrow ? 66 : 50), right: px(tokens, 16), bottom: px(tokens, 32), left: px(tokens, 40) },
     xAxis: timeAxis(tokens, addDays(first, -25), addDays(last, 25)),
     yAxis: valueAxis(tokens, { min: -0.25, max: 1.5, interval: 0.25, formatter: (value) => (Number.isInteger(value * 2) ? value.toFixed(1) : "") }),
     tooltip: itemTooltip(tokens, (seriesIndex, dataIndex) => {
@@ -114,5 +116,5 @@ export function BoxShareChart({ testA, mode, compact = false }: Props) {
     `Box discount as a share of two tax charges for ${headline.n_pre + headline.n_post} index expiries. ` +
     `It averages ${formatNumber(headline.mean_share_pre)} before ${formatDate(testA.event)} ` +
     `and has a median of ${formatNumber(headline.median_share_post)} after.`;
-  return <EChart option={option} height={px(tokens, compact ? 280 : 420)} ariaLabel={label} />;
+  return <EChart option={option} height={px(tokens, compact ? 340 : 440)} ariaLabel={label} />;
 }

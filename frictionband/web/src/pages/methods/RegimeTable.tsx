@@ -6,9 +6,9 @@ import { formatDate } from "../../lib/format";
 import { SERIES_LABEL, seriesRows, type RegimeRow } from "../../lib/regimeText";
 
 const COLUMNS: readonly Column<RegimeRow>[] = [
-  { header: "Charge", cell: (row) => SERIES_LABEL[row.key] },
+  { header: "Charge", cell: (row) => SERIES_LABEL[row.key], wide: true },
   { header: "From", cell: (row) => formatDate(row.effective_from), numeric: true },
-  { header: "Rates", cell: (row) => row.rates },
+  { header: "Rates", cell: (row) => row.rates, wide: true },
   { header: "Status", cell: (row) => <StatusBadge status={row.status} /> },
   { header: "Source", cell: (row) => <SourceText text={row.source} /> },
 ];

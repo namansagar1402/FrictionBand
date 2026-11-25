@@ -5,18 +5,22 @@
 
   /* Surfaces and ink: warm paper, not white. */
   --surface: #faf8f3;
-  --surface-raised: #fffdf9;
+  --surface-raised: #fffefb;
   --surface-sunk: #f2eee5;
+  --surface-band: #f5f1e8;
+  --header-bg: rgb(250 248 243 / 0.9);
   --ink: #1b1f24;
-  --ink-2: #454b53;
-  --ink-3: #666b73;
-  --rule: #e4dfd4;
-  --rule-strong: #cbc4b5;
+  --ink-2: #434951;
+  --ink-3: #5f646c;
+  --rule: #e5e0d5;
+  --rule-strong: #cdc6b7;
+  --control-border: #8f8a7e;
+  --grid: #ece7dc;
 
   /* The two role colours. Ochre: the taxed / before-change side. Indigo: the untaxed / after-change side. */
   --ochre: #b45309;
   --indigo: #3b5bdb;
-  --ochre-text: #a04a08;
+  --ochre-text: #9a4707;
   --indigo-text: #3451c6;
   --ochre-wash: rgb(180 83 9 / 0.09);
   --indigo-wash: rgb(59 91 219 / 0.08);
@@ -24,22 +28,36 @@
   /* Marks that belong to neither side. */
   --neutral-mark: #7b7f86;
   --band: rgb(27 31 36 / 0.09);
-  --mark-row: rgb(27 31 36 / 0.05);
+  --mark-row: rgb(27 31 36 / 0.055);
+  --zebra: rgb(27 31 36 / 0.022);
+  --row-hover: rgb(27 31 36 / 0.045);
   --focus: #3451c6;
-  --shadow: 0 1px 0 rgb(27 31 36 / 0.04), 0 8px 24px -16px rgb(27 31 36 / 0.25);
+  --focus-ring: 0 0 0 3px rgb(52 81 198 / 0.22);
+
+  /* Cards: a very soft shadow on paper; in the dark theme the border does the work instead. */
+  --card-border: #e5e0d5;
+  --shadow-card: 0 1px 2px rgb(27 31 36 / 0.04), 0 14px 30px -22px rgb(27 31 36 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(27 31 36 / 0.05), 0 20px 36px -20px rgb(27 31 36 / 0.3);
 
   --font-sans: "IBM Plex Sans", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  /* Type scale (rem, so presentation mode scales everything at once). */
-  --step--1: 0.8125rem;
+  /*
+   * Type scale: 1.2 (minor third) on a 16px root on phones and a 17px root from tablet up.
+   * Everything is in rem, so presentation mode scales type, spacing and layout at once.
+   */
+  --root-size: 100%;
+  --present-scale: 1;
+  --step--2: 0.8125rem;
+  --step--1: 0.875rem;
   --step-0: 1rem;
-  --step-1: 1.125rem;
-  --step-2: 1.375rem;
-  --step-3: 1.75rem;
-  --step-4: clamp(1.75rem, 1.3rem + 1.6vw, 2.25rem);
-  --step-5: clamp(2.5rem, 1.6rem + 3.4vw, 4rem);
-  --step-hero: clamp(1.55rem, 1.05rem + 2.3vw, 2.6rem);
+  --step-1: 1.2rem;
+  --step-2: 1.44rem;
+  --step-3: clamp(1.5rem, 1.25rem + 1vw, 1.728rem);
+  --step-4: clamp(1.9rem, 1.35rem + 2.3vw, 2.75rem);
+  --step-statement: clamp(1.6rem, 1.2rem + 1.7vw, 2.25rem);
+  --step-stat: clamp(1.7rem, 1.45rem + 0.7vw, 1.95rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -49,26 +67,42 @@
   --space-6: 2.25rem;
   --space-7: 3.5rem;
   --space-8: 5rem;
+  --section-gap: clamp(3.25rem, 2.2rem + 3.6vw, 5.5rem);
 
-  --measure: 68ch;
-  --page-width: 74rem;
-  --gutter: clamp(1rem, 0.4rem + 2.6vw, 2rem);
-  --radius: 4px;
-  --notice-space: 4.5rem;
+  --measure: 66ch;
+  --page-width: 76rem;
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.5rem);
+  --radius: 6px;
+  --radius-lg: 12px;
+  --header-height: 4rem;
+  --header-offset: var(--header-height);
   --fast: 140ms;
+}
+
+@media (min-width: 48em) {
+  :root { --root-size: 106.25%; }
+}
+
+/* On phones the navigation wraps under the brand, so the sticky header is taller. */
+@media (max-width: 40em) {
+  :root { --header-offset: 6.5rem; }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
   --surface: #111418;
-  --surface-raised: #181c22;
+  --surface-raised: #171b21;
   --surface-sunk: #0c0e11;
+  --surface-band: #0d1014;
+  --header-bg: rgb(17 20 24 / 0.88);
   --ink: #ebe8e1;
   --ink-2: #bcbfc4;
-  --ink-3: #9297a0;
+  --ink-3: #979ca5;
   --rule: #262b33;
   --rule-strong: #3a414c;
+  --control-border: #6d7480;
+  --grid: #21262d;
 
   /* Dark-surface steps of the same two hues, validated against #111418. */
   --ochre: #c77420;
@@ -80,13 +114,19 @@
 
   --neutral-mark: #9a9fa8;
   --band: rgb(235 232 225 / 0.1);
-  --mark-row: rgb(235 232 225 / 0.06);
+  --mark-row: rgb(235 232 225 / 0.07);
+  --zebra: rgb(235 232 225 / 0.025);
+  --row-hover: rgb(235 232 225 / 0.055);
   --focus: #9db0f7;
-  --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 10px 28px -18px rgb(0 0 0 / 0.8);
+  --focus-ring: 0 0 0 3px rgb(157 176 247 / 0.28);
+
+  --card-border: #2b313a;
+  --shadow-card: none;
+  --shadow-lift: 0 0 0 1px #3a414c;
 }
 
 /* ?present=1: one switch scales type, spacing and (through tokens.ts) the charts for a projector. */
 :root[data-present="1"] {
-  font-size: 125%;
-  --page-width: 82rem;
+  --present-scale: 1.25;
+  --page-width: 80rem;
 }

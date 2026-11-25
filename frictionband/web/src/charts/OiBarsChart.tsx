@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import type { GroupRow, IndexSymbol, RegimeId } from "../data/types";
 import { formatPercent, symbolName } from "../lib/format";
-import { axisLabel, itemTooltip, px, tooltipNode, valueAxis } from "./common";
+import { axisLabel, itemTooltip, LABEL_SIZE, px, tooltipNode, valueAxis } from "./common";
 import { EChart } from "./EChart";
 import type { BarSeriesOption, ChartOption } from "./echarts";
 import { useChartTokens, type ChartTokens } from "./tokens";
@@ -30,9 +30,9 @@ function buildOption(groups: readonly GroupRow[], moneyness: Moneyness, yMax: nu
   const series = SYMBOLS.map((symbol): BarSeriesOption => {
     const hollow = symbol === "NIFTY";
     return {
-      type: "bar", name: symbolName(symbol), barWidth: px(tokens, 20), barGap: "25%",
+      type: "bar", name: symbolName(symbol), barWidth: px(tokens, 22), barGap: "70%",
       label: {
-        show: true, position: "top", color: tokens.ink, fontFamily: tokens.mono, fontSize: px(tokens, 11),
+        show: true, position: "top", color: tokens.ink, fontFamily: tokens.sans, fontSize: px(tokens, LABEL_SIZE), fontWeight: 500,
         formatter: (item) => (typeof item.value === "number" ? formatPercent(item.value) : ""),
       },
       data: REGIMES.map((regime) => {
@@ -43,7 +43,7 @@ function buildOption(groups: readonly GroupRow[], moneyness: Moneyness, yMax: nu
           // "-" is ECharts' marker for a missing value: no bar is drawn.
           value: value ?? "-",
           itemStyle: {
-            color: hollow ? tokens.surface : color, borderColor: color, borderWidth: hollow ? 1.5 : 0,
+            color: hollow ? tokens.raised : color, borderColor: color, borderWidth: hollow ? 1.5 : 0,
             borderRadius: [3, 3, 0, 0],
           },
         };
@@ -51,11 +51,11 @@ function buildOption(groups: readonly GroupRow[], moneyness: Moneyness, yMax: nu
     };
   });
   return {
-    grid: { top: px(tokens, 22), right: px(tokens, 8), bottom: px(tokens, 44), left: px(tokens, 46) },
+    grid: { top: px(tokens, 24), right: px(tokens, 8), bottom: px(tokens, 50), left: px(tokens, 52) },
     xAxis: {
       type: "category", data: REGIMES.map((regime) => AXIS_LABELS[regime]),
       axisLine: { lineStyle: { color: tokens.ruleStrong } }, axisTick: { show: false },
-      axisLabel: { ...axisLabel(tokens), fontFamily: tokens.sans, interval: 0, lineHeight: px(tokens, 14) },
+      axisLabel: { ...axisLabel(tokens), interval: 0, lineHeight: px(tokens, 16) },
     },
     yAxis: valueAxis(tokens, { min: 0, max: yMax, interval: 0.5, formatter: (value) => formatPercent(value) }),
     tooltip: itemTooltip(tokens, (seriesIndex, dataIndex) => {

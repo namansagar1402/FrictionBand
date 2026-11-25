@@ -67,7 +67,8 @@ src/
   data/       types, runtime guards, the single loader, data context
   lib/        costs.ts (pure cost engine), stats, dates, formatting
   charts/     ECharts setup, shared chart parts, one file per chart
-  components/ layout, figure + legend, tables, form controls
+  components/ page frame (header, footer), page header band and panels, stat cards,
+              figure + legend, tables, form controls, on-this-page navigation
   pages/      Overview, Evidence, Costs, Methods and their sections
   styles/     tokens.css (colours, type, spacing) and plain CSS
 ```

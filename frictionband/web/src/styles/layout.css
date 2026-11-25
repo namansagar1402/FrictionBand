@@ -1,74 +1,94 @@
-/* Page frame: header, main column, fixed notice. */
+/* Page frame: sticky header, page header band, main column, footer. */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--page-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
 
 .skip-link {
   position: absolute;
   left: var(--space-3);
-  top: -4rem;
+  top: -5rem;
   z-index: 30;
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--ink);
   border-radius: var(--radius);
   background: var(--surface-raised);
+  font-weight: 500;
 }
 
 .skip-link:focus { top: var(--space-3); }
+
+/* --------------------------------------------------------------- header */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--rule);
+  background: var(--header-bg);
+  backdrop-filter: saturate(1.5) blur(12px);
 }
 
 /* The signature: one band, taxed side then untaxed side. */
 .site-header::after {
   content: "";
   position: absolute;
-  inset: auto 0 -3px 0;
+  inset: auto 0 0 0;
   height: 2px;
   background: linear-gradient(90deg, var(--ochre) 0 50%, var(--indigo) 50% 100%);
-  opacity: 0.9;
 }
 
 .site-header-inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-5);
-  max-width: var(--page-width);
-  margin: 0 auto;
-  padding: var(--space-3) var(--gutter);
+  min-height: var(--header-height);
 }
 
-.wordmark {
+.brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.7rem;
+  margin-right: auto;
+  padding-block: var(--space-2);
   color: var(--ink);
-  font-weight: 600;
-  font-size: var(--step-1);
-  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
-.wordmark-glyph {
-  display: inline-grid;
-  gap: 4px;
-  width: 1.1rem;
+.brand-mark {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  transition: transform var(--fast);
 }
 
-.wordmark-glyph i {
-  display: block;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--ochre);
+.brand:hover .brand-mark { transform: scale(1.06); }
+/* The mark keeps a dark tile in both themes (as the favicon does), so its bars use the dark-surface hues. */
+.brand-mark-tile { fill: #1b1f24; }
+.brand-mark-taxed { fill: #c77420; }
+.brand-mark-untaxed { fill: #6c84e8; }
+.brand-mark-dot { fill: #faf8f3; }
+:root[data-theme="dark"] .brand-mark-tile { fill: #2a3039; }
+
+.brand-text {
+  display: grid;
+  line-height: 1.15;
 }
 
-.wordmark-glyph i + i { background: var(--indigo); }
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
 
-.site-header nav { margin-left: auto; }
+.brand-desc {
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+}
 
 .nav-list {
   display: flex;
@@ -78,79 +98,193 @@
 }
 
 .nav-link {
-  display: block;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius);
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--header-height);
+  padding-inline: 0.85rem;
   color: var(--ink-2);
+  font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
-  transition: background var(--fast), color var(--fast);
+  transition: color var(--fast);
 }
 
-.nav-link:hover { background: var(--surface-sunk); color: var(--ink); }
-
-.nav-link[aria-current="page"] {
-  color: var(--ink);
-  box-shadow: inset 0 -2px 0 var(--ink);
-  border-radius: var(--radius) var(--radius) 0 0;
+/* Hover and active share one marker: a bar that sits on the header's own rule. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.85rem 0 0.85rem;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--ink);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: opacity var(--fast), transform var(--fast);
 }
+
+.nav-link:hover { color: var(--ink); }
+.nav-link:hover::after { opacity: 0.25; transform: scaleX(1); }
+.nav-link:focus-visible { outline-offset: -4px; }
+
+.nav-link[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.nav-link[aria-current="page"]::after { opacity: 1; transform: scaleX(1); z-index: 1; }
 
 .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
   border: 1px solid var(--rule-strong);
-  border-radius: 999px;
+  border-radius: 50%;
   background: transparent;
   color: var(--ink-2);
-  font-size: var(--step--1);
-  font-weight: 500;
-  transition: border-color var(--fast), color var(--fast);
+  transition: border-color var(--fast), color var(--fast), background var(--fast);
 }
 
-.theme-toggle:hover { border-color: var(--ink); color: var(--ink); }
-.theme-toggle-glyph { font-size: 1.05em; line-height: 1; }
+.theme-toggle:hover { border-color: var(--ink); background: var(--surface-raised); color: var(--ink); }
+.theme-toggle svg { width: 1.1rem; height: 1.1rem; }
 
-.page {
-  max-width: var(--page-width);
-  margin: 0 auto;
-  padding: var(--space-6) var(--gutter) calc(var(--notice-space) + var(--space-7));
+/* ----------------------------------------------------------------- main */
+
+.page { flex: 1 0 auto; }
+
+.page > .loading,
+.page > .error-panel,
+.page > .not-found {
+  width: min(100% - 2 * var(--gutter), var(--page-width));
+  margin-inline: auto;
 }
 
-.notice-bar {
-  position: fixed;
-  inset: auto 0 0 0;
-  z-index: 15;
-  padding: var(--space-2) var(--gutter);
-  border-top: 1px solid var(--rule-strong);
-  background: var(--surface-sunk);
-  color: var(--ink-2);
-  font-size: var(--step--1);
-  line-height: 1.35;
-  text-align: center;
+.page-band {
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface-band);
 }
+
+.page-band-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(19rem, 0.8fr);
+  gap: var(--space-6) clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+}
+
+.page-band-main { min-width: 0; }
+.page-band h1 { max-width: 22ch; }
+
+.page-band.is-statement h1 {
+  max-width: 34ch;
+  font-size: var(--step-statement);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+.page-band .lede { margin-top: var(--space-5); }
+.page-band-aside { min-width: 0; }
+
+.page-body { padding-bottom: var(--section-gap); }
 
 .loading {
-  padding: var(--space-7) 0;
+  padding-block: var(--space-8);
   color: var(--ink-3);
-  font-family: var(--font-mono);
 }
 
-@media (max-width: 40rem) {
-  .site-header nav {
-    order: 3;
-    width: 100%;
-    margin-left: 0;
-    overflow-x: auto;
-  }
+.not-found { padding-block: var(--space-8); }
+.not-found .lede { margin-top: var(--space-4); }
 
-  .nav-link { padding-inline: var(--space-2); }
-  .theme-toggle { margin-left: auto; }
-  .site-header-inner { padding-bottom: var(--space-1); }
+/* --------------------------------------------------------------- footer */
+
+.site-footer {
+  position: relative;
+  border-top: 1px solid var(--rule);
+  background: var(--surface-band);
+  color: var(--ink-2);
+  font-size: var(--step--1);
+}
+
+.site-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) auto;
+  gap: var(--space-6) clamp(2rem, 5vw, 4.5rem);
+  padding-block: var(--space-7) var(--space-6);
+}
+
+.site-footer .brand { margin-right: 0; padding: 0; }
+.site-footer-about p { max-width: 34ch; margin-top: var(--space-4); }
+
+.footer-heading {
+  margin-bottom: var(--space-3);
+  color: var(--ink-3);
+  font-family: var(--font-sans);
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-facts { display: grid; gap: var(--space-2); }
+
+.footer-facts > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.footer-facts dt { color: var(--ink-3); }
+.footer-facts dd { color: var(--ink); }
+
+.footer-links {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration-color: transparent;
+}
+
+.footer-links a:hover { text-decoration-color: currentColor; }
+
+.site-footer-notice {
+  padding-block: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+
+.site-footer-notice p { max-width: none; }
+
+@media (max-width: 62em) {
+  .page-band-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .page-band h1,
+  .page-band.is-statement h1 { max-width: 32ch; }
+  .site-footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .site-footer-about { grid-column: 1 / -1; }
+  .site-footer-about p { max-width: 52ch; }
+}
+
+@media (max-width: 52em) {
+  .brand-desc { display: none; }
+}
+
+@media (max-width: 40em) {
+  .site-header-inner { flex-wrap: wrap; gap: 0 var(--space-3); min-height: 0; padding-top: var(--space-2); }
+  .site-header nav { order: 3; width: 100%; }
+  .nav-list { justify-content: space-between; margin-inline: -0.6rem; }
+  .nav-link { min-height: 2.75rem; padding-inline: 0.6rem; }
+  .nav-link::after { inset-inline: 0.6rem; }
+  .site-footer-grid { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-6) var(--space-5); }
+  .footer-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 
 @media print {
-  .site-header,
-  .notice-bar { position: static; }
+  .site-header { position: static; }
+  .theme-toggle,
+  .skip-link { display: none; }
 }
