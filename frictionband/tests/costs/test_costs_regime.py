@@ -164,10 +164,29 @@ def test_at_switches_stamp_duty_on_first_of_july_2020(table: RegimeTable) -> Non
     assert (after.stamp_duty.futures, after.stamp_duty.options) == (0.00002, 0.00003)
 
 
+@pytest.mark.parametrize(
+    ("day", "status", "source_fragment"),
+    [
+        (date(2016, 6, 1), "secondary", "FATAX/32385"),
+        (date(2019, 9, 1), "verified", "FATAX/41919"),
+        (date(2023, 4, 1), "verified", "FATAX/56235"),
+        (date(2024, 10, 1), "verified", "FATAX/63809"),
+        (date(2026, 4, 1), "verified", "FATAX/73524"),
+    ],
+)
+def test_stt_rows_read_in_primary_circulars_are_flagged_verified(
+    table: RegimeTable, day: date, status: str, source_fragment: str
+) -> None:
+    stt = table.at(day).stt
+
+    assert stt.status == status
+    assert source_fragment in stt.source
+
+
 def test_snapshot_carries_source_status_and_effective_dates(table: RegimeTable) -> None:
     snapshot = table.at(date(2026, 11, 15))
 
-    assert snapshot.stt.status == "secondary"
+    assert snapshot.stt.status == "verified"
     assert "FATAX/73524" in snapshot.stt.source
     assert snapshot.gst.rate == 0.18
     assert snapshot.sebi_fee.rate == 0.000001

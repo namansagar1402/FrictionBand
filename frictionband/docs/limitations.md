@@ -6,7 +6,7 @@ The short version:
 
 - Test A is a strong descriptive result from closing prices with one event date. It is not yet a publishable causal estimate.
 - Test B is suggestive only, and its interpretation rests on a statutory point that has not been confirmed.
-- Most rows of the cost table come from secondary sources.
+- The STT rows from 1 September 2019 onward were read in NSE circulars. The 2016 STT row and every non-STT charge come from secondary sources or memory.
 
 ## Measurement
 
@@ -52,13 +52,13 @@ The power simulation used assumed, not fitted, noise. It found that with last-tr
 - **The p-value is at its floor.** p = 0.0054 is 1/184, the smallest value the test can return. It says the real date ranks first; it does not measure how far ahead it is.
 - **Naive statistics.** The Welch statistics printed by the scripts treat expiries or days as independent and ignore serial correlation. They are descriptive only. Ordinary clustered standard errors are not valid with one event date and serially correlated observations.
 - **Two outcomes, one sample.** The price outcome and the open-interest outcome are measured on the same expiries. The open-interest outcome uses no prices, so it is free of the closing-price problems, but it is not a second event.
-- **The opt-out regime.** The shift at 31 August 2017 is +0.04, which matches the expectation that the "do not exercise" facility does not matter for deep strikes. Whether that facility applied to index options through 2021 is unverified.
+- **The opt-out regime.** The shift at 31 August 2017 is +0.04, which matches the expectation that the "do not exercise" facility does not matter for deep strikes. The facility covered index options from that date until 13 October 2021, so it was also in force for most of the post-change period.
 - **Test B was not predicted.** The proposal predicted a shift on the futures-rich side. The data show a shift on the futures-cheap side, as an internal review had warned. The current reading was formed after seeing the data and must be treated as a hypothesis until it is tested on pre-registered terms.
 - **Test B has no placebo inference yet.** The naive t on means is about −3. A placebo-date ranking needs data back to 2019 to give at least ten non-overlapping windows; that has not been done.
 - **The October 2024 rise is not a dose-response test.** It is about 1.9 points, is declared underpowered in advance, and coincided with an exchange-fee change. It can serve as a sign check only.
 - **Design versus implementation.** Several items in the proposal's design were not run as designed. They are listed at the end of [methods.md](methods.md).
 - **Novelty.** Three searches and a scripted database search (OpenAlex, Crossref, arXiv) found no study of either test. That is not proof of absence. The search should be repeated on Scopus and Google Scholar and the log kept.
-- **Method references.** The method references in the proposal (Koenker and Bassett 1978; Andrews 2003; Bertrand, Duflo and Mullainathan 2004; Conley and Taber 2011; Politis and Romano 1994) were cited from memory and must be confirmed before use.
+- **Method references.** The method references in the proposal (Koenker and Bassett 1978; Andrews 2003; Bertrand, Duflo and Mullainathan 2004; Conley and Taber 2011; Politis and Romano 1994) were cited from memory. Bertrand, Duflo and Mullainathan and Conley and Taber, the two the report cites, were checked against Crossref on 14 December 2026; the others must be confirmed before use.
 
 ### Wording to avoid
 
@@ -74,14 +74,13 @@ The power simulation used assumed, not fitted, noise. It found that with last-tr
 | Question | Why it matters |
 |---|---|
 | Does a long future held to expiry pay STT at final settlement? | Decides whether Test B's band is one-sided or two-sided. The statute charges the "sale of a futures"; no source found says whether settlement counts as a sale. Under one answer the futures-cheap bound is about −2.2 before and −2.5 after; under the other about −7.2 and −15.0 |
-| Exact wording and date in NSE circular NSE/FATAX/41919 | Test A's event date and base change rest on it. The regime row is flagged `secondary` |
-| Does the April 2026 exercise rate apply by exercise date? | Affects costs for options open across 1 April 2026 |
-| Did the "do not exercise" facility apply to index options through 2021? | Affects how Test A's third regime is described |
+| Does the April 2026 exercise rate apply by exercise date? | Affects costs for options open across 1 April 2026. NSE/FATAX/73524 says only "transactions executed on or after April 1, 2026" |
+
+Settled on 14 December 2026 from primary documents: the wording and date of NSE/FATAX/41919 (Test A's base change, also in s. 203 of the Finance (No. 2) Act 2019), and the scope and end date of the "do not exercise" facility (see the Regimes section of [methods.md](methods.md)).
 
 ### The regime table
 
-- One row is `verified`: the STT row effective 1 April 2023. Every other row is `secondary` or `unverified`. The list is in [regimes.md](regimes.md).
-- The 1 October 2024 STT row assumes the exercise rate was unchanged. That is inferred.
+- Four rows are `verified`: the STT rows effective 1 September 2019, 1 April 2023, 1 October 2024 and 1 April 2026. Every other row is `secondary` or `unverified`. The list is in [regimes.md](regimes.md).
 - No non-STT charge was read from an NSE primary document. The NSE circular PDFs timed out when the table was compiled.
 - Before October 2024 NSE used volume slabs. Only the top-slab retail rate is encoded; the slab table was not retrieved.
 - Whether NSE circular FA75961 is a further revision of transaction charges is unknown.
@@ -123,7 +122,7 @@ These unverified items from the proposal do not affect the results but affect ho
 | Synchronous quotes: minute candles or better for the option legs and the future | Replaces half-hour average closes with prices taken at the same instant; allows true bounds and a bid-side check on deep in-the-money legs. The proposal names paid minute-data sources; no free historical bid/ask exists |
 | The full archive: all old-format files for 2017–2021 and UDiFF files back through earlier tax regimes | More placebo windows. For Test B, data back to 2019 is needed for at least ten non-overlapping windows, and the 1 October 2024 and 1 April 2025 dates become sign and no-change checks |
 | A contract-note reconciliation: real broker contract notes compared line by line with the engine | Validates the regime table in use, and one note for a long future held to expiry settles the statutory question behind Test B |
-| Reading the primary circulars, starting with NSE/FATAX/41919 | Moves regime rows from `secondary` to `verified` |
+| Reading the remaining primary circulars: the 2016 STT circular and NSE's circulars on the other charges | Moves the remaining regime rows from `secondary` to `verified` |
 | The designed regression for Test A, with volatility and range controls | Tests the volatility explanation for post-change spikes and for any residual pre-change variation |
 | Pre-registering Test B as a two-sided band with the box spread as placebo | Turns a reading formed after the data into a testable prediction. The box has no futures leg, so a futures-tax effect should not appear in it |
 | A Sensex box-spread replication | An out-of-sample check on Test A. Sensex options are taxed like NSE's, so this is a replication, not a control |

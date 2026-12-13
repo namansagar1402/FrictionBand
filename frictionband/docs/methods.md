@@ -47,7 +47,7 @@ Legs are taken from the chain of index options (Bank Nifty and Nifty) that expir
 | Near | $1\tau$ | $3\tau$ | Robustness |
 | Deep | 2.5% of $S$ | 5% of $S$ | Robustness |
 
-The lower limit of the main band follows the proposal's decision to keep the main test on strikes deeper than those nearest the money, which the "do not exercise" facility covered (see Regimes below).
+The main band can include strikes that the "do not exercise" facility covered (see Regimes below), but for them the facility changes nothing. Abandoning an option pays only when its intrinsic value is below the tax, and every main-band leg is at least $3\tau$ deep, so exercising and paying the tax beats abandoning.
 
 ### Box discount
 
@@ -98,7 +98,9 @@ computed when both ratios are positive. If holders sell in-the-money options bef
 |---|---|---|---|
 | 1 | Before 31 August 2017 | Contract value | Not available |
 | 2 | 31 August 2017 to 31 August 2019 | Contract value | Available for the three in-the-money strikes nearest settlement |
-| 3 | From 1 September 2019 | Intrinsic value | Whether it still applied to index options through 2021 is to be confirmed |
+| 3 | From 1 September 2019 | Intrinsic value | Available until 13 October 2021, then withdrawn for index options |
+
+The facility covered cash-settled equity options, index options included, from the August 2017 expiry (SEBI board memorandum, October 2022, para 2.1). NSE Clearing withdrew it from 14 October 2021 (circular NCL/CMPT/49775) and restored it from 28 April 2022 for stock options only (NCL/CMPT/51971).
 
 The event date is 1 September 2019. The main window is 1 March 2019 to 29 February 2020. The full sample (January 2017 to December 2021) is the robustness check, because liquidity changed during 2020–21.
 

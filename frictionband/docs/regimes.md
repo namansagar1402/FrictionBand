@@ -18,7 +18,7 @@ This is a readable copy of `config/regimes.toml`, the dated rate table for NSE i
 | `secondary` | Taken from a broker bulletin or another secondary source |
 | `unverified` | Recalled or inferred. Confirm against the circular before relying on it |
 
-One row in the whole table is `verified`: the STT row effective 1 April 2023.
+Four rows are `verified`: the STT rows effective 1 September 2019, 1 April 2023, 1 October 2024 and 1 April 2026, each read in its NSE circular on 14 December 2026.
 
 ## Who pays what
 
@@ -40,10 +40,10 @@ STT is charged on every sale, including a sale that closes a long position.
 | Effective from | Option sale (seller, on premium) | Option exercise (buyer) | Exercise base | Futures sale (seller, on traded value) | Status | Source |
 |---|---|---|---|---|---|---|
 | 1 Jun 2016 | 0.05% | 0.125% | Settlement (full contract value) | 0.01% | secondary | NSE/FATAX/32385 (16 May 2016), as cited in NSE/FATAX/56235 |
-| 1 Sep 2019 | 0.05% | 0.125% | Intrinsic value | 0.01% | secondary | NSE/FATAX/41919 (20 Aug 2019); Finance (No. 2) Act 2019, section 99 |
-| 1 Apr 2023 | 0.0625% | 0.125% | Intrinsic value | 0.0125% | verified | NSE/FATAX/56235, `https://archives.nseindia.com/content/circulars/FATAX56235.pdf` |
-| 1 Oct 2024 | 0.10% | 0.125% | Intrinsic value | 0.02% | secondary | NSE/FATAX/63809, `https://nsearchives.nseindia.com/content/circulars/FATAX63809.pdf`; exercise rate inferred unchanged |
-| 1 Apr 2026 | 0.15% | 0.15% | Intrinsic value | 0.05% | secondary | NSE/FATAX/73524 (31 Mar 2026), `https://nsearchives.nseindia.com/content/circulars/FATAX73524.pdf` |
+| 1 Sep 2019 | 0.05% | 0.125% | Intrinsic value | 0.01% | verified | NSE/FATAX/41919 (20 Aug 2019), `https://archives.nseindia.com/content/circulars/FATAX41919.pdf`; Finance (No. 2) Act 2019, s. 203, amending s. 99 of the Finance (No. 2) Act 2004 |
+| 1 Apr 2023 | 0.0625% | 0.125% | Intrinsic value | 0.0125% | verified | NSE/FATAX/56235 (1 Apr 2023), `https://archives.nseindia.com/content/circulars/FATAX56235.pdf` |
+| 1 Oct 2024 | 0.10% | 0.125% | Intrinsic value | 0.02% | verified | NSE/FATAX/63809 (9 Sep 2024), `https://archives.nseindia.com/content/circulars/FATAX63809.pdf`; exercise rate stated as no change |
+| 1 Apr 2026 | 0.15% | 0.15% | Intrinsic value | 0.05% | verified | NSE/FATAX/73524 (31 Mar 2026), `https://archives.nseindia.com/content/circulars/FATAX73524.pdf` |
 
 "Settlement" means settlement price × quantity. "Intrinsic value" means (settlement price − strike) × quantity on the in-the-money side.
 
@@ -105,13 +105,11 @@ The base is to be confirmed. The comment in `config/regimes.toml` says the tax i
 
 ## Rows still to be verified against primary circulars
 
-Every row except the 1 April 2023 STT row. In order of importance to the results:
+Every row except the four `verified` STT rows. In order of importance to the results:
 
 | Series | Row | What to check |
 |---|---|---|
-| STT | 1 Sep 2019 | Exact wording and effective date in NSE/FATAX/41919. Test A rests on this row |
-| STT | 1 Apr 2026 | Rates in NSE/FATAX/73524; whether the 0.15% exercise rate applies by exercise date |
-| STT | 1 Oct 2024 | Rates in NSE/FATAX/63809; that the exercise rate was left unchanged (currently inferred) |
+| STT | 1 Apr 2026 | Rates confirmed in NSE/FATAX/73524. Still open: whether the 0.15% exercise rate applies by exercise date; the circular says only "transactions executed on or after April 1, 2026" |
 | STT | 1 Jun 2016 | NSE/FATAX/32385 itself (currently known only as cited in a later circular) |
 | Exchange charge | 1 Jun 2016 and 1 Jan 2021 | Both recalled. The pre-October-2024 slab table was not retrieved; the 2021 percentages are not exact |
 | Exchange charge | 1 Apr 2023, 1 Apr 2024, 1 Oct 2024 | NSE's own circulars (currently from broker bulletins) |
@@ -127,7 +125,7 @@ None of the non-STT charges was read from an NSE primary document: when the tabl
 
 ## Outside the table
 
-- **Before 1 June 2016.** The proposal lists earlier STT rows (from 1 June 2008 and 1 June 2013). They rest on a secondary table, are unverified against the Finance Acts, and are not in the regime file.
+- **Before 1 June 2016.** The proposal lists earlier STT rows (from 1 June 2008 and 1 June 2013); a secondary source dates the 0.125% exercise rate to 1 June 2008. They rest on a secondary table, are unverified against the Finance Acts, and are not in the regime file.
 - **Final settlement of a long future.** The statute charges the sale of a future. Whether final cash settlement of a long future held to expiry counts as a sale has not been established. The table encodes the sale only.
 - **IFSC exchanges.** Trades on IFSC exchanges in foreign currency are outside STT according to a secondary source. They are not modelled.
 - **Brokerage.** Brokerage is an input to the cost engine, not a row in the table.

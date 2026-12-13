@@ -92,7 +92,7 @@ All commands from `frictionband/` unless stated.
 | Website tests and build | in `web/`: `npm test -- --run`, then `npm run build` |
 | Website preview | preview config `frictionband-web`, or in `web/`: `npm run preview` (serves the built `dist/`, so rebuild first) |
 
-Last verified counts: 396 library tests with the real-data variables set (388 passed and 8 skipped without them); 35 website tests.
+Last verified counts: 393 passed and 8 skipped without the real-data variables (14 Dec 2026; the real-data run was not repeated after the status-flag change); 35 website tests.
 
 ## Conventions and constraints
 
@@ -121,12 +121,19 @@ Last verified counts: 396 library tests with the real-data variables set (388 pa
 
 Do not state these as fact. The proposal (section 12) and the outline list more.
 
-- **Whether a long future held to expiry pays STT at final settlement.** This decides whether Test B's band is one-sided or two-sided. Two rounds of search could not settle it. One expiry-day contract note for a long index future would.
-- Only one row of the regime table (1 Apr 2023 STT) was read in a primary document. The rest are from broker bulletins or recalled.
-- The wording and date of NSE circular NSE/FATAX/41919 (the 2019 change) were not read as primary; Test A rests on it.
-- How NSE computes option closing prices, and whether the "do not exercise" facility covered index options through 2021.
-- Whether the April 2026 exercise rate applies by exercise date.
-- Bibliographic details of every cited paper. Nobody has read the papers; citations come from search snippets.
+- **Whether a long future held to expiry pays STT at final settlement.** This decides whether Test B's band is one-sided or two-sided. Three rounds of search could not settle it (the statute's wording leans towards "no"; one 2016 blog says "yes"). One expiry-day contract note for a long index future would.
+- The 1 Jun 2016 STT row and every non-STT charge (exchange fee, levy, SEBI fee, stamp duty, GST) come from secondary sources.
+- How NSE computes option closing prices (futures: last-half-hour VWAP, confirmed only from search snippets of NSE's page).
+- Whether the April 2026 exercise rate applies by exercise date; circular NSE/FATAX/73524 says only "transactions executed on or after April 1, 2026".
+- Full texts of the cited papers were not read; claims were checked against abstracts only.
+
+## Verified on 14 Dec 2026 (primary documents read)
+
+- **The 2019 change (Test A's basis):** Finance (No. 2) Act 2019, s. 203, amends s. 99 of the Finance (No. 2) Act 2004 with effect from 1 Sep 2019: "settlement price" becomes "intrinsic value"; rate unchanged. NSE/FATAX/41919, 20 Aug 2019, says the same.
+- **STT circulars 56235 (1 Apr 2023), 63809 (dated 9 Sep 2024, effective 1 Oct 2024; exercise rate "No Change") and 73524 (31 Mar 2026)** match `regimes.toml`. Those four STT rows are now `verified` in `regimes.toml`, `regimes.json`, `docs/` and the report.
+- **"Do not exercise" facility:** from the Aug 2017 expiry, for cash-settled equity options *including index options*, three ITM strikes nearest settlement (SEBI board memo Oct 2022, para 2.1); withdrawn from 14 Oct 2021 (NCL/CMPT/49775); restored from 28 Apr 2022 for stock options only. It does not affect main-band legs (depth ≥ 3τ), because abandoning pays only when intrinsic value is below the tax. The old claim that the main band excludes the facility's strikes was wrong and has been corrected in the report and in `docs/`.
+- The 0.125% exercise rate dates from 1 Jun 2008, not 2016 (secondary source).
+- **All 22 original citations:** bibliographic fields match Crossref and OpenAlex. Li and Abdullah [12] use Australian data. Battalio et al. [13]: the abstract says "American-style", not "United States".
 
 ## History in brief
 

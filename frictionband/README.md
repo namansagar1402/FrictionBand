@@ -184,7 +184,7 @@ Version 0.1.0. This is research software from a student project and the results 
 
 - Prices are daily closes, which are half-hour averages, not synchronous tradeable quotes. There is no bid/ask data.
 - Each test has a single event date. Test A has six non-overlapping placebo windows.
-- Only one row of the regime table (the April 2023 STT row) has been read in a primary circular; every other row carries a `secondary` or `unverified` flag.
+- Four rows of the regime table (the STT rows from September 2019 onward) have been read in primary circulars; every other row carries a `secondary` or `unverified` flag.
 - Whether a long future held to expiry pays STT at final settlement is not confirmed, and Test B's interpretation depends on it.
 - The cost engine has not yet been reconciled against real broker contract notes.
 
